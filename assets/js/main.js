@@ -15,10 +15,10 @@
 // Enquanto o passo acima não for feito, o site usa automaticamente um contador local
 // (localStorage) só para não quebrar a página — ele NÃO é o contador global.
 const FIREBASE_CONFIG = {
-  apiKey: "COLE_AQUI",
-  authDomain: "COLE_AQUI",
-  databaseURL: "COLE_AQUI",
-  projectId: "COLE_AQUI",
+  apiKey: "AIzaSyBuzE6BIjLuFoqd6LIBQQ6niGZsEYsohww",
+  authDomain: "pegasus-teste-c30d5.firebaseapp.com",
+  databaseURL: "https://pegasus-teste-c30d5-default-rtdb.firebaseio.com",
+  projectId: "pegasus-teste-c30d5",
 };
 
 const FIREBASE_IS_CONFIGURED = FIREBASE_CONFIG.apiKey !== "COLE_AQUI";
