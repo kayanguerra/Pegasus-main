@@ -49,3 +49,37 @@ test("renderAthleteCard sem foto e sem altura não quebra", () => {
   assert.doesNotMatch(html, /player-height/);
   assert.doesNotMatch(html, /undefined/);
 });
+
+// ----- Etapa 3: jogos e MVP -----
+test("renderMatches sem jogos mostra aviso", () => {
+  assert.match(C.renderMatches([]), /Nenhum jogo marcado no momento/);
+  assert.match(C.renderMatches(undefined), /Nenhum jogo marcado no momento/);
+});
+
+test("renderMatches monta o jogo e usa #contato quando não há link", () => {
+  const html = C.renderMatches([{ quando: "Sáb • 18:00", adversario: "Thunder & Six", local: "Ginásio" }]);
+  assert.match(html, /class="match-card"/);
+  assert.match(html, /Pegasus VC <span>vs<\/span> Thunder &amp; Six/);
+  assert.match(html, /href="#contato"[^>]*>Confirmar presença/);
+});
+
+test("renderMatches usa o link do jogo quando existe", () => {
+  const html = C.renderMatches([{ quando: "Dom", adversario: "X", local: "Y", link: "https://maps.app/x" }]);
+  assert.match(html, /href="https:\/\/maps\.app\/x"/);
+});
+
+test("renderMvp sem foto usa o ícone e monta a função", () => {
+  const html = C.renderMvp({ nome: "Fulano", posicao: "ponteiro", time: "masculino", nota: 9.8, estatisticas: [{ rotulo: "Pontos", valor: 18 }] });
+  assert.doesNotMatch(html, /<img/);
+  assert.match(html, /class="mvp-icon"/);
+  assert.match(html, /Ponteiro • Time Masculino/);
+  assert.match(html, /<strong>18<\/strong><span>Pontos<\/span>/);
+  assert.match(html, /<strong>9\.8<\/strong>/);
+});
+
+test("renderMvp sem estatísticas não cria a lista", () => {
+  const html = C.renderMvp({ nome: "Fulano", posicao: "libero", time: "feminino", nota: 9 });
+  assert.doesNotMatch(html, /<ul/);
+  assert.match(html, /Líbero • Time Feminino/);
+  assert.doesNotMatch(html, /undefined/);
+});

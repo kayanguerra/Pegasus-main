@@ -450,6 +450,31 @@ function initElenco() {
 
 initElenco();
 
+// ===== Próximos jogos e MVP (content/jogos.json, content/mvp.json) =====
+function initGamesAndMvp() {
+  if (!window.PegasusContent) return;
+  const matchList = document.getElementById("match-list");
+  const mvpCard = document.getElementById("mvp-card");
+
+  if (matchList) {
+    loadContent("jogos")
+      .then((data) => {
+        matchList.innerHTML = window.PegasusContent.renderMatches(data.jogos);
+      })
+      .catch(() => showContentError(matchList, "Não foi possível carregar os próximos jogos agora."));
+  }
+
+  if (mvpCard) {
+    loadContent("mvp")
+      .then((data) => {
+        mvpCard.innerHTML = window.PegasusContent.renderMvp(data);
+      })
+      .catch(() => showContentError(mvpCard, "Não foi possível carregar o MVP da rodada agora."));
+  }
+}
+
+initGamesAndMvp();
+
 function setupGsapEffects() {
   if (!window.gsap || prefersReducedMotion) return;
 

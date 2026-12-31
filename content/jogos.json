@@ -1,0 +1,7 @@
+{
+  "jogos": [
+    { "quando": "Sáb • 18:00", "adversario": "Thunder Six", "local": "Ginásio Municipal • Quadra 1", "link": "" },
+    { "quando": "Dom • 10:30", "adversario": "Titans Volley", "local": "Centro Esportivo • Quadra 2", "link": "" },
+    { "quando": "Qua • 20:00", "adversario": "Royals", "local": "Amistoso preparatório", "link": "" }
+  ]
+}

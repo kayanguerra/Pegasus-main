@@ -237,34 +237,8 @@
           <p>Atualize esta área com datas reais, adversários e locais das partidas.</p>
         </div>
 
-        <div class="match-list reveal">
-          <article class="match-card">
-            <span class="match-date">Sáb • 18:00</span>
-            <div>
-              <h3>Pegasus VC <span>vs</span> Thunder Six</h3>
-              <p>Ginásio Municipal • Quadra 1</p>
-            </div>
-            <a href="#contato">Confirmar presença</a>
-          </article>
-
-          <article class="match-card">
-            <span class="match-date">Dom • 10:30</span>
-            <div>
-              <h3>Pegasus VC <span>vs</span> Titans Volley</h3>
-              <p>Centro Esportivo • Quadra 2</p>
-            </div>
-            <a href="#contato">Confirmar presença</a>
-          </article>
-
-          <article class="match-card">
-            <span class="match-date">Qua • 20:00</span>
-            <div>
-              <h3>Pegasus VC <span>vs</span> Royals</h3>
-              <p>Amistoso preparatório</p>
-            </div>
-            <a href="#contato">Confirmar presença</a>
-          </article>
-        </div>
+        <!-- Os jogos vêm de content/jogos.json (Pages CMS). -->
+        <div class="match-list reveal" id="match-list" aria-live="polite"></div>
       </div>
     </section>
 
@@ -288,47 +262,9 @@
       </div>
     </section>
 
-    <!--
-      ==========================================================================
-      COMO EDITAR O MVP DA RODADA
-      ==========================================================================
-      Troque o nome, a posição/time e as estatísticas pelo texto de verdade a
-      cada rodada. A nota fica em <div class="mvp-score">.
-
-      PARA COLOCAR FOTO: troque a linha
-        <span class="mvp-icon" aria-hidden="true">👤</span>
-      por
-        <img src="assets/img/atletas/nome-do-arquivo.jpg" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
-      Use a MESMA pasta assets/img/atletas/ que já usamos no elenco -- se o
-      atleta já tem foto lá, é só reaproveitar o mesmo arquivo.
-
-      PARA ADICIONAR/REMOVER UMA ESTATÍSTICA: cada <li> dentro de <ul class="mvp-stats">
-      é um número. Copie ou apague um <li>...</li> inteiro.
-      ==========================================================================
-    -->
     <section class="section mvp" id="mvp">
-      <div class="container mvp-card reveal">
-        <div class="mvp-photo">
-          <span class="mvp-icon" aria-hidden="true">👤</span>
-        </div>
-
-        <div class="mvp-info">
-          <span class="eyebrow">Destaque da rodada</span>
-          <h2>Nome do Atleta</h2>
-          <p class="mvp-role">Ponteiro • Time Masculino</p>
-
-          <ul class="mvp-stats">
-            <li><strong>18</strong><span>Pontos</span></li>
-            <li><strong>5</strong><span>Bloqueios</span></li>
-            <li><strong>3</strong><span>Aces</span></li>
-          </ul>
-        </div>
-
-        <div class="mvp-score">
-          <strong>9.8</strong>
-          <span>Nota da partida</span>
-        </div>
-      </div>
+      <!-- O MVP vem de content/mvp.json (Pages CMS). -->
+      <div class="container mvp-card reveal" id="mvp-card" aria-live="polite"></div>
     </section>
 
     <section class="section contact" id="contato">

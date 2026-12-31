@@ -63,5 +63,54 @@
 </article>`;
   }
 
-  return { TEAM_LABELS, escapeHtml, assetUrl, positionLabel, renderAthleteCard };
+  // ----- Próximos jogos -----
+  function renderMatches(jogos) {
+    const lista = Array.isArray(jogos) ? jogos : [];
+    if (!lista.length) return `<p class="content-empty">Nenhum jogo marcado no momento.</p>`;
+
+    return lista
+      .map((jogo) => {
+        const j = jogo || {};
+        const link = j.link ? escapeHtml(j.link) : "#contato";
+        const externo = j.link ? ` target="_blank" rel="noopener"` : "";
+        return `<article class="match-card">
+  <span class="match-date">${escapeHtml(j.quando)}</span>
+  <div>
+    <h3>Pegasus VC <span>vs</span> ${escapeHtml(j.adversario)}</h3>
+    <p>${escapeHtml(j.local)}</p>
+  </div>
+  <a href="${link}"${externo}>Confirmar presença</a>
+</article>`;
+      })
+      .join("");
+  }
+
+  // ----- MVP da rodada -----
+  function renderMvp(mvp) {
+    const m = mvp || {};
+    const foto = assetUrl(m.foto);
+    const photo = foto
+      ? `<img src="${escapeHtml(foto)}" alt="Foto de ${escapeHtml(m.nome)}" loading="lazy" decoding="async" onerror="this.remove()">`
+      : `<span class="mvp-icon" aria-hidden="true">👤</span>`;
+    const time = TEAM_LABELS[m.time] ? ` • Time ${TEAM_LABELS[m.time]}` : "";
+    const stats = Array.isArray(m.estatisticas) && m.estatisticas.length
+      ? `<ul class="mvp-stats">${m.estatisticas
+          .map((s) => `<li><strong>${escapeHtml(s && s.valor)}</strong><span>${escapeHtml(s && s.rotulo)}</span></li>`)
+          .join("")}</ul>`
+      : "";
+    const nota = m.nota !== undefined && m.nota !== null && m.nota !== ""
+      ? `<div class="mvp-score"><strong>${escapeHtml(m.nota)}</strong><span>Nota da partida</span></div>`
+      : "";
+
+    return `<div class="mvp-photo">${photo}</div>
+<div class="mvp-info">
+  <span class="eyebrow">Destaque da rodada</span>
+  <h2>${escapeHtml(m.nome)}</h2>
+  <p class="mvp-role">${m.posicao ? positionLabel(m.posicao, m.time) : ""}${time}</p>
+  ${stats}
+</div>
+${nota}`;
+  }
+
+  return { TEAM_LABELS, escapeHtml, assetUrl, positionLabel, renderAthleteCard, renderMatches, renderMvp };
 });
