@@ -238,7 +238,10 @@ button {
     min-height: 0;
     border-radius: 999px;
   }
+}
 
+/* Menu em linha só a partir de 981px (no tablet são 8 links: não cabem ao lado do logo) */
+@media (min-width: 981px) {
   .menu-toggle {
     display: none;
   }
@@ -2309,5 +2312,122 @@ h2 {
 
   .video-helper span {
     white-space: nowrap;
+  }
+}
+
+/* ===== Patrocinadores ===== */
+.sponsors-list {
+  display: grid;
+  gap: 16px;
+}
+
+.sponsor-tier {
+  display: grid;
+  gap: 12px;
+}
+
+.sponsor-master {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sponsor-ouro {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sponsor-apoio {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sponsor-logo {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.035));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.sponsor-logo img {
+  max-width: 100%;
+  max-height: 64px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.6);
+  opacity: 0.75;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.sponsor-name {
+  color: var(--muted);
+  font-weight: 800;
+  text-align: center;
+}
+
+.sponsor-master .sponsor-logo {
+  min-height: 160px;
+  border-color: rgba(255, 40, 215, 0.35);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 40, 215, 0.18), transparent 60%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+}
+
+.sponsor-master .sponsor-logo img {
+  max-height: 96px;
+}
+
+.sponsor-master .sponsor-name {
+  font-size: 1.4rem;
+}
+
+.sponsor-apoio .sponsor-logo {
+  min-height: 76px;
+  padding: 14px;
+}
+
+.sponsor-apoio .sponsor-logo img {
+  max-height: 44px;
+}
+
+@media (hover: hover) {
+  .sponsor-logo:hover {
+    border-color: rgba(255, 40, 215, 0.5);
+    transform: translateY(-4px);
+  }
+
+  .sponsor-logo:hover img {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+.sponsors-empty {
+  padding: 8px 0 0;
+}
+
+.sponsors-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+@media (min-width: 761px) {
+  .sponsor-ouro {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sponsor-apoio {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 981px) {
+  .sponsor-ouro {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sponsor-apoio {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }

@@ -83,3 +83,54 @@ test("renderMvp sem estatísticas não cria a lista", () => {
   assert.match(html, /Líbero • Time Feminino/);
   assert.doesNotMatch(html, /undefined/);
 });
+
+// ----- Etapa 4: patrocinadores -----
+test("groupSponsors separa por nível e manda nível desconhecido para apoio", () => {
+  const g = C.groupSponsors([{ nome: "A", nivel: "ouro" }, { nome: "B", nivel: "x" }, { nome: "C", nivel: "master" }]);
+  assert.equal(g.ouro.length, 1);
+  assert.equal(g.apoio.length, 1);
+  assert.equal(g.master.length, 1);
+  assert.deepEqual(C.groupSponsors(undefined), { master: [], ouro: [], apoio: [] });
+});
+
+test("renderSponsors vazio convida a patrocinar", () => {
+  assert.match(C.renderSponsors([]), /Seja o primeiro patrocinador do Pegasus/);
+});
+
+test("renderSponsors coloca o master no bloco principal e só cria níveis com patrocinador", () => {
+  const html = C.renderSponsors([{ nome: "Loja", logo: "/assets/uploads/loja.png", link: "https://loja.com", nivel: "master" }]);
+  assert.match(html, /class="sponsor-tier sponsor-master"/);
+  assert.match(html, /<a class="sponsor-logo" href="https:\/\/loja\.com" target="_blank" rel="noopener"/);
+  assert.match(html, /src="assets\/uploads\/loja\.png"/);
+  assert.match(html, /alt="Loja"/);
+  assert.doesNotMatch(html, /sponsor-ouro|sponsor-apoio/);
+});
+
+test("renderSponsors sem link usa div e sem logo mostra o nome", () => {
+  const html = C.renderSponsors([{ nome: "Padaria <Pão>", nivel: "apoio" }]);
+  assert.match(html, /<div class="sponsor-logo"/);
+  assert.doesNotMatch(html, /<img/);
+  assert.match(html, /Padaria &lt;Pão&gt;/);
+});
+
+test("safeUrl só aceita http(s), mailto, tel e âncoras", () => {
+  assert.equal(C.safeUrl("https://wa.me/55"), "https://wa.me/55");
+  assert.equal(C.safeUrl("mailto:a@b.com"), "mailto:a@b.com");
+  assert.equal(C.safeUrl("#contato"), "#contato");
+  assert.equal(C.safeUrl("javascript:alert(1)"), "");
+  assert.equal(C.safeUrl(" JavaScript:alert(1)"), "");
+  assert.equal(C.safeUrl("instagram.com/pegasus"), "https://instagram.com/pegasus");
+  assert.equal(C.safeUrl(""), "");
+});
+
+test("renderSponsors ignora link perigoso", () => {
+  const html = C.renderSponsors([{ nome: "X", nivel: "ouro", link: "javascript:alert(1)" }]);
+  assert.doesNotMatch(html, /javascript/i);
+  assert.match(html, /<div class="sponsor-logo"/);
+});
+
+test("renderMatches ignora link perigoso", () => {
+  const html = C.renderMatches([{ quando: "D", adversario: "X", local: "Y", link: "javascript:alert(1)" }]);
+  assert.doesNotMatch(html, /javascript/i);
+  assert.match(html, /href="#contato"/);
+});

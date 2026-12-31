@@ -32,6 +32,18 @@
     return value.replace(/^\/+/, "");
   }
 
+  // Links digitados no painel: só endereços web, e-mail, telefone ou âncora.
+  // Sem protocolo ("instagram.com/x") vira https. Qualquer outra coisa (ex.: javascript:) é descartada.
+  function safeUrl(url) {
+    if (!url) return "";
+    const value = String(url).trim();
+    if (!value) return "";
+    if (value.startsWith("#")) return value;
+    if (/^(https?:|mailto:|tel:)/i.test(value)) return value;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return "";
+    return "https://" + value.replace(/^\/+/, "");
+  }
+
   function positionLabel(posicao, time) {
     const labels = POSITION_LABELS[time] || POSITION_LABELS.masculino;
     return labels[posicao] || escapeHtml(posicao);
@@ -71,8 +83,9 @@
     return lista
       .map((jogo) => {
         const j = jogo || {};
-        const link = j.link ? escapeHtml(j.link) : "#contato";
-        const externo = j.link ? ` target="_blank" rel="noopener"` : "";
+        const url = safeUrl(j.link);
+        const link = url ? escapeHtml(url) : "#contato";
+        const externo = url && !url.startsWith("#") ? ` target="_blank" rel="noopener"` : "";
         return `<article class="match-card">
   <span class="match-date">${escapeHtml(j.quando)}</span>
   <div>
@@ -112,5 +125,44 @@
 ${nota}`;
   }
 
-  return { TEAM_LABELS, escapeHtml, assetUrl, positionLabel, renderAthleteCard, renderMatches, renderMvp };
+  // ----- Patrocinadores -----
+  const SPONSOR_LEVELS = ["master", "ouro", "apoio"];
+
+  function groupSponsors(list) {
+    const groups = { master: [], ouro: [], apoio: [] };
+    (Array.isArray(list) ? list : []).forEach((sponsor) => {
+      if (!sponsor) return;
+      const level = SPONSOR_LEVELS.includes(sponsor.nivel) ? sponsor.nivel : "apoio";
+      groups[level].push(sponsor);
+    });
+    return groups;
+  }
+
+  function renderSponsorLogo(sponsor) {
+    const nome = escapeHtml(sponsor.nome);
+    const logo = assetUrl(sponsor.logo);
+    const inner = logo
+      ? `<img src="${escapeHtml(logo)}" alt="${nome}" loading="lazy" decoding="async">`
+      : `<span class="sponsor-name">${nome}</span>`;
+    const link = safeUrl(sponsor.link);
+    if (link) {
+      return `<a class="sponsor-logo" href="${escapeHtml(link)}" target="_blank" rel="noopener" title="${nome}">${inner}</a>`;
+    }
+    return `<div class="sponsor-logo" title="${nome}">${inner}</div>`;
+  }
+
+  function renderSponsors(list) {
+    const groups = groupSponsors(list);
+    const total = groups.master.length + groups.ouro.length + groups.apoio.length;
+    if (!total) return `<p class="content-empty sponsors-empty">Seja o primeiro patrocinador do Pegasus.</p>`;
+
+    return SPONSOR_LEVELS.filter((level) => groups[level].length)
+      .map((level) => `<div class="sponsor-tier sponsor-${level}">${groups[level].map(renderSponsorLogo).join("")}</div>`)
+      .join("");
+  }
+
+  return {
+    TEAM_LABELS, escapeHtml, assetUrl, safeUrl, positionLabel,
+    renderAthleteCard, renderMatches, renderMvp, groupSponsors, renderSponsors,
+  };
 });

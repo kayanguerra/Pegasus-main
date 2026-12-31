@@ -475,6 +475,37 @@ function initGamesAndMvp() {
 
 initGamesAndMvp();
 
+// ===== Patrocinadores e links de contato (content/patrocinadores.json, content/site.json) =====
+function initSponsors() {
+  const list = document.getElementById("sponsors-list");
+  if (!list || !window.PegasusContent) return;
+
+  loadContent("patrocinadores")
+    .then((data) => {
+      list.innerHTML = window.PegasusContent.renderSponsors(data.patrocinadores);
+    })
+    .catch(() => showContentError(list, "Não foi possível carregar os patrocinadores agora."));
+}
+
+function applySiteLinks() {
+  const links = document.querySelectorAll("[data-site-link]");
+  if (!links.length || !window.PegasusContent) return;
+
+  loadContent("site")
+    .then((site) => {
+      links.forEach((link) => {
+        const url = window.PegasusContent.safeUrl(site[link.dataset.siteLink]);
+        if (url) link.href = url;
+      });
+    })
+    .catch(() => {
+      // Sem site.json os botões continuam com os links escritos no HTML.
+    });
+}
+
+initSponsors();
+applySiteLinks();
+
 function setupGsapEffects() {
   if (!window.gsap || prefersReducedMotion) return;
 
