@@ -1103,6 +1103,80 @@ h2 {
   gap: 6px;
 }
 
+/* ===== Card de atleta: número gigante vazado + informações sobre degradê ===== */
+.player-photo {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.player-photo img {
+  z-index: 0;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* degradê roxo na base da foto */
+.player-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(80, 16, 122, 0.85), rgba(80, 16, 122, 0.25) 35%, transparent 55%);
+}
+
+.player-bignum {
+  position: absolute;
+  z-index: 2;
+  right: -0.04em;
+  bottom: -0.12em;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(5rem, 18vw, 8rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  transition: -webkit-text-stroke-color 0.35s ease, text-shadow 0.35s ease;
+}
+
+.player-number {
+  z-index: 3;
+}
+
+.player-info {
+  position: relative;
+  transition: transform 0.35s ease;
+}
+
+@media (min-width: 761px) {
+  .player-bignum {
+    font-size: clamp(6rem, 9vw, 8rem);
+  }
+}
+
+@media (hover: hover) {
+  .player-card:hover .player-photo img {
+    transform: scale(1.06);
+  }
+
+  .player-card:hover .player-bignum {
+    -webkit-text-stroke-color: var(--pink);
+    text-shadow: 0 0 24px rgba(255, 40, 215, 0.6);
+  }
+
+  .player-card:hover .player-info {
+    transform: translateY(-4px);
+  }
+}
+
+.content-error,
+.content-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 40px 0;
+}
+
 /* Elenco: 2 colunas no celular (cards compactos), 3 no tablet, 4 no desktop */
 .elenco-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));

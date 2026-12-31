@@ -28,3 +28,24 @@ test("positionLabel usa o gênero do time", () => {
   assert.equal(C.positionLabel("libero", "feminino"), "Líbero");
   assert.equal(C.positionLabel("ponteiro", "feminino"), "Ponteira");
 });
+
+// ----- Etapa 2: cards de atleta -----
+const ANA = { nome: "Ana <b>", numero: 4, time: "feminino", posicao: "ponteiro", altura: "1,78 m", foto: "/assets/uploads/ana.webp" };
+
+test("renderAthleteCard monta o card com filtros, texto escapado e foto", () => {
+  const html = C.renderAthleteCard(ANA);
+  assert.match(html, /data-team="feminino"/);
+  assert.match(html, /data-position="ponteiro"/);
+  assert.match(html, /Ana &lt;b&gt;/);
+  assert.match(html, /Ponteira/);
+  assert.match(html, /src="assets\/uploads\/ana\.webp"/);
+  assert.match(html, /class="player-bignum"[^>]*>4</);
+  assert.match(html, /1,78 m/);
+});
+
+test("renderAthleteCard sem foto e sem altura não quebra", () => {
+  const html = C.renderAthleteCard({ nome: "Bia", numero: 9, time: "feminino", posicao: "levantador" });
+  assert.doesNotMatch(html, /<img/);
+  assert.doesNotMatch(html, /player-height/);
+  assert.doesNotMatch(html, /undefined/);
+});

@@ -144,7 +144,19 @@ document.addEventListener("click", (event) => {
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const revealElements = document.querySelectorAll(".reveal");
+// ===== Conteúdo vindo de content/*.json (editado pelo Pages CMS) =====
+function loadContent(name) {
+  return fetch(`content/${name}.json`, { cache: "no-cache" }).then((response) => {
+    if (!response.ok) throw new Error(`content/${name}.json: HTTP ${response.status}`);
+    return response.json();
+  });
+}
+
+function showContentError(container, message) {
+  if (!container) return;
+  container.innerHTML = `<p class="content-error">${message}</p>`;
+  console.error(message);
+}
 
 const revealObserver = new IntersectionObserver(
   (entries) => {
@@ -160,9 +172,7 @@ const revealObserver = new IntersectionObserver(
   }
 );
 
-revealElements.forEach((element) => revealObserver.observe(element));
 
-const counters = document.querySelectorAll("[data-counter]");
 
 const counterObserver = new IntersectionObserver(
   (entries) => {
@@ -193,7 +203,16 @@ const counterObserver = new IntersectionObserver(
   }
 );
 
-counters.forEach((counter) => counterObserver.observe(counter));
+// Liga as animações de entrada e os contadores em tudo que existe dentro de "root".
+// Chamado no carregamento e de novo sempre que uma seção é montada a partir do JSON.
+function onContentReady(root) {
+  const scope = root || document;
+  scope.querySelectorAll(".reveal:not(.is-visible)").forEach((element) => revealObserver.observe(element));
+  scope.querySelectorAll("[data-counter]").forEach((counter) => counterObserver.observe(counter));
+  if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+}
+
+onContentReady(document);
 
 
 
@@ -321,10 +340,9 @@ function setupTeamCarousel() {
 setupTeamCarousel();
 
 // ===== Elenco filtrável (time + posição) =====
-// Os atletas ficam direto no HTML (index.html, dentro de #elenco-grid).
-// Este script só lê o que já está lá e monta os botões de filtro -- não precisa
-// editar nada aqui quando adicionar, remover ou mudar um atleta.
-const TEAM_LABELS = { masculino: "Masculino", feminino: "Feminino", misto: "Misto" };
+// Os atletas vêm de content/atletas.json. initElenco() monta os cards e depois
+// setupElenco() lê os cards da página e monta os botões de filtro.
+const TEAM_LABELS = window.PegasusContent ? window.PegasusContent.TEAM_LABELS : { masculino: "Masculino", feminino: "Feminino" };
 
 // Ordem fixa das abas de posição -- sempre igual, não importa a ordem no HTML.
 const POSITION_ORDER = ["levantador", "ponteiro", "oposto", "central", "libero"];
@@ -412,7 +430,25 @@ function setupElenco() {
   applyFilter();
 }
 
-setupElenco();
+function initElenco() {
+  const grid = document.getElementById("elenco-grid");
+  if (!grid || !window.PegasusContent) return;
+
+  loadContent("atletas")
+    .then((data) => {
+      const atletas = Array.isArray(data.atletas) ? data.atletas : [];
+      if (!atletas.length) {
+        grid.innerHTML = `<p class="content-empty">O elenco ainda não foi cadastrado.</p>`;
+        return;
+      }
+      grid.innerHTML = atletas.map(window.PegasusContent.renderAthleteCard).join("");
+      setupElenco();
+      onContentReady(grid);
+    })
+    .catch(() => showContentError(grid, "Não foi possível carregar o elenco agora."));
+}
+
+initElenco();
 
 function setupGsapEffects() {
   if (!window.gsap || prefersReducedMotion) return;

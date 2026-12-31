@@ -37,5 +37,31 @@
     return labels[posicao] || escapeHtml(posicao);
   }
 
-  return { TEAM_LABELS, escapeHtml, assetUrl, positionLabel };
+  // ----- Elenco -----
+  function renderAthleteCard(atleta) {
+    const a = atleta || {};
+    const nome = escapeHtml(a.nome);
+    const numero = escapeHtml(a.numero);
+    const foto = assetUrl(a.foto);
+    const img = foto
+      ? `<img src="${escapeHtml(foto)}" alt="Foto de ${nome}" loading="lazy" decoding="async" onerror="this.remove()">`
+      : "";
+    const numeroTag = numero ? `<span class="player-number">#${numero}</span>` : "";
+    const altura = a.altura ? `<p class="player-height">📏 ${escapeHtml(a.altura)}</p>` : "";
+
+    return `<article class="player-card" data-team="${escapeHtml(a.time)}" data-position="${escapeHtml(a.posicao)}">
+  <div class="player-photo">
+    ${img}
+    <span class="player-bignum" aria-hidden="true">${numero}</span>
+    ${numeroTag}
+  </div>
+  <div class="player-info">
+    <h3>${nome}</h3>
+    <span class="player-position">${positionLabel(a.posicao, a.time)}</span>
+    ${altura}
+  </div>
+</article>`;
+  }
+
+  return { TEAM_LABELS, escapeHtml, assetUrl, positionLabel, renderAthleteCard };
 });

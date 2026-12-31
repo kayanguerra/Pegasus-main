@@ -1,0 +1,15 @@
+{
+  "atletas": [
+    { "nome": "Nome do Atleta", "numero": 7, "time": "masculino", "posicao": "ponteiro", "altura": "1,92 m", "foto": "assets/img/atletas/atacante01.webp" },
+    { "nome": "Nome do Atleta", "numero": 10, "time": "masculino", "posicao": "levantador", "altura": "1,86 m", "foto": "assets/img/atletas/atacante02.webp" },
+    { "nome": "Nome do Atleta", "numero": 12, "time": "masculino", "posicao": "central", "altura": "2,01 m", "foto": "assets/img/atletas/atacante05.webp" },
+    { "nome": "Nome do Atleta", "numero": 1, "time": "masculino", "posicao": "libero", "altura": "1,78 m", "foto": "assets/img/atletas/atacante02.webp" },
+    { "nome": "Nome do Atleta", "numero": 8, "time": "masculino", "posicao": "oposto", "altura": "1,96 m", "foto": "assets/img/atletas/atacante03.webp" },
+    { "nome": "Nome do Atleta", "numero": 3, "time": "masculino", "posicao": "ponteiro", "altura": "1,90 m", "foto": "assets/img/atletas/atacante04.webp" },
+    { "nome": "Nome da Atleta", "numero": 4, "time": "feminino", "posicao": "ponteiro", "altura": "1,78 m", "foto": "assets/img/atletas/atacante03.webp" },
+    { "nome": "Nome da Atleta", "numero": 9, "time": "feminino", "posicao": "levantador", "altura": "1,74 m", "foto": "assets/img/atletas/atacante01.webp" },
+    { "nome": "Nome da Atleta", "numero": 6, "time": "feminino", "posicao": "libero", "altura": "1,68 m", "foto": "assets/img/atletas/atacante04.webp" },
+    { "nome": "Nome da Atleta", "numero": 11, "time": "feminino", "posicao": "central", "altura": "1,88 m", "foto": "assets/img/atletas/atacante05.webp" },
+    { "nome": "Nome da Atleta", "numero": 2, "time": "feminino", "posicao": "oposto", "altura": "1,82 m", "foto": "assets/img/atletas/atacante02.webp" }
+  ]
+}

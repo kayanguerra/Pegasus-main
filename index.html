@@ -189,7 +189,7 @@
         <div class="section-heading center reveal">
           <span class="eyebrow">Categorias</span>
           <h2>Nossas equipes</h2>
-          <p>Carrossel para apresentar o time masculino, feminino e misto com destaque visual.</p>
+          <p>Carrossel para apresentar o time masculino e o feminino com destaque visual.</p>
         </div>
 
         <div class="team-carousel reveal" aria-label="Carrossel de equipes">
@@ -203,7 +203,7 @@
                   <span>Categoria</span>
                   <h3>Time Masculino</h3>
                   <p>Elenco focado em força ofensiva, bloqueio alto e virada de bola em momentos decisivos.</p>
-                  <a href="#contato">Conhecer elenco</a>
+                  <a href="#atletas">Conhecer elenco</a>
                 </div>
               </article>
 
@@ -213,17 +213,7 @@
                   <span>Categoria</span>
                   <h3>Time Feminino</h3>
                   <p>Equipe com defesa rápida, leitura de jogo e muita precisão na construção das jogadas.</p>
-                  <a href="#contato">Conhecer elenco</a>
-                </div>
-              </article>
-
-              <article class="team-slide">
-                <img src="assets/img/time-misto.webp" loading="lazy" decoding="async" alt="Time misto Pegasus Volley Club"  onerror="this.style.display='none'" />
-                <div class="team-slide-content">
-                  <span>Categoria</span>
-                  <h3>Time Misto</h3>
-                  <p>Integração entre atletas, estratégia coletiva e intensidade para competir em alto nível.</p>
-                  <a href="#contato">Conhecer elenco</a>
+                  <a href="#atletas">Conhecer elenco</a>
                 </div>
               </article>
             </div>
@@ -234,7 +224,6 @@
           <div class="carousel-dots" aria-label="Selecionar equipe">
             <button type="button" class="is-active" aria-label="Ver time masculino"></button>
             <button type="button" aria-label="Ver time feminino"></button>
-            <button type="button" aria-label="Ver time misto"></button>
           </div>
         </div>
       </div>
@@ -294,239 +283,8 @@
 
         <p class="elenco-status" id="elenco-status"></p>
 
-        <!--
-          ==========================================================================
-          COMO EDITAR O ELENCO (leia antes de mexer)
-          ==========================================================================
-          As abas de time (Masculino/Feminino/Misto) e de posição, lá em cima, são
-          geradas sozinhas por JavaScript a partir dos atletas que existirem aqui
-          embaixo. Você NÃO precisa editar main.js para adicionar, remover ou mudar
-          um atleta -- só mexe neste HTML.
-
-          Cada atleta é um bloco <article class="player-card" ...> com dois atributos
-          que controlam o filtro:
-            data-team     -> masculino | feminino | misto
-            data-position -> levantador | ponteiro | oposto | central | libero
-          (data-position é sempre em minúsculo e sem acento, não muda com o gênero)
-
-          PARA ADICIONAR um atleta: copie um bloco <article>...</article> inteiro,
-          cole antes do fechamento de </div> desta lista, e troque:
-            - data-team e data-position (se for de outro time/posição)
-            - o número (#7)
-            - o nome
-            - o texto da posição dentro de <span class="player-position">
-            - a altura
-
-          PARA REMOVER um atleta: apague o bloco <article>...</article> dele inteiro,
-          do "<article" até o "</article>" correspondente.
-
-          PARA COLOCAR UMA FOTO: troque a linha
-            <span class="player-icon" aria-hidden="true">👤</span>
-          por
-            <img src="assets/img/atletas/nome-do-arquivo.jpg" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
-          O arquivo de imagem precisa estar de verdade dentro de assets/img/atletas/
-          (mesmo nome, maiúsculas/minúsculas importam). Se o arquivo não existir ou o
-          link estiver errado, a imagem some sozinha sem quebrar a página.
-          ==========================================================================
-        -->
-        <div class="elenco-grid" id="elenco-grid">
-
-          <!-- ===== TIME MASCULINO ===== -->
-          <article class="player-card" data-team="masculino" data-position="ponteiro">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante01.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
-              <span class="player-number">#7</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome do Atleta</h3>
-              <span class="player-position">Ponteiro</span>
-              <p class="player-height">📏 1,92 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="masculino" data-position="levantador">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante02.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
-              <span class="player-number">#10</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome do Atleta</h3>
-              <span class="player-position">Levantador</span>
-              <p class="player-height">📏 1,86 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="masculino" data-position="central">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante05.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
-              <span class="player-number">#12</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome do Atleta</h3>
-              <span class="player-position">Central</span>
-              <p class="player-height">📏 2,01 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="masculino" data-position="libero">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante02.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
-              <span class="player-number">#1</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome do Atleta</h3>
-              <span class="player-position">Líbero</span>
-              <p class="player-height">📏 1,78 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="masculino" data-position="oposto">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante03.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
-              <span class="player-number">#8</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome do Atleta</h3>
-              <span class="player-position">Oposto</span>
-              <p class="player-height">📏 1,96 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="masculino" data-position="ponteiro">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante04.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
-              <span class="player-number">#3</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome do Atleta</h3>
-              <span class="player-position">Ponteiro</span>
-              <p class="player-height">📏 1,90 m</p>
-            </div>
-          </article>
-
-          <!-- ===== TIME FEMININO ===== -->
-          <article class="player-card" data-team="feminino" data-position="ponteiro">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante03.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
-              <span class="player-number">#4</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome da Atleta</h3>
-              <span class="player-position">Ponteira</span>
-              <p class="player-height">📏 1,78 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="feminino" data-position="levantador">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante01.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
-              <span class="player-number">#9</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome da Atleta</h3>
-              <span class="player-position">Levantadora</span>
-              <p class="player-height">📏 1,74 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="feminino" data-position="libero">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante04.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
-              <span class="player-number">#6</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome da Atleta</h3>
-              <span class="player-position">Líbero</span>
-              <p class="player-height">📏 1,68 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="feminino" data-position="central">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante05.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
-              <span class="player-number">#11</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome da Atleta</h3>
-              <span class="player-position">Central</span>
-              <p class="player-height">📏 1,88 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="feminino" data-position="oposto">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante02.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
-              <span class="player-number">#2</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome da Atleta</h3>
-              <span class="player-position">Oposta</span>
-              <p class="player-height">📏 1,82 m</p>
-            </div>
-          </article>
-
-          <!-- ===== TIME MISTO ===== -->
-          <article class="player-card" data-team="misto" data-position="ponteiro">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante04.webp" loading="lazy" decoding="async" alt="Foto do Atleta" onerror="this.remove()">
-              <span class="player-number">#5</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome do Atleta</h3>
-              <span class="player-position">Ponteiro</span>
-              <p class="player-height">📏 1,89 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="misto" data-position="levantador">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante02.webp" loading="lazy" decoding="async" alt="Foto do Atleta" onerror="this.remove()">
-              <span class="player-number">#13</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome da Atleta</h3>
-              <span class="player-position">Levantadora</span>
-              <p class="player-height">📏 1,75 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="misto" data-position="central">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante03.webp" loading="lazy" decoding="async" alt="Foto do Atleta" onerror="this.remove()">
-              <span class="player-number">#14</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome do Atleta</h3>
-              <span class="player-position">Central</span>
-              <p class="player-height">📏 1,97 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="misto" data-position="libero">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante04.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
-              <span class="player-number">#15</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome da Atleta</h3>
-              <span class="player-position">Líbero</span>
-              <p class="player-height">📏 1,70 m</p>
-            </div>
-          </article>
-
-          <article class="player-card" data-team="misto" data-position="oposto">
-            <div class="player-photo">
-              <img src="assets/img/atletas/atacante05.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
-              <span class="player-number">#16</span>
-            </div>
-            <div class="player-info">
-              <h3>Nome da Atleta</h3>
-              <span class="player-position">Oposto</span>
-              <p class="player-height">📏 1,70 m</p>
-            </div>
-          </article>
-
-        </div>
+        <!-- Os atletas vêm de content/atletas.json (editável pelo Pages CMS — veja COMO-EDITAR.md). -->
+        <div class="elenco-grid" id="elenco-grid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -610,6 +368,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/content.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
