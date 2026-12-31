@@ -2382,3 +2382,104 @@ h2 {
 .title-summary .title-stats {
   width: 100%;
 }
+
+/* ===== Home organizada em eixo central ===== */
+
+/* "Sobre": título centralizado em cima, texto e vídeo abaixo */
+.about-layout {
+  display: grid;
+  justify-items: center;
+}
+
+.about-layout .section-heading.center {
+  margin-bottom: 40px;
+}
+
+.about-layout .about-side {
+  width: 100%;
+  max-width: 820px;
+}
+
+.about-layout .about-text {
+  text-align: center;
+}
+
+.about-layout .project-copy {
+  max-width: none;
+  text-align: center;
+}
+
+.about-layout .mini-label {
+  justify-content: center;
+}
+
+/* Celular e tablet: topo centralizado acima do escudo */
+.hero-content {
+  text-align: center;
+}
+
+.hero-content .eyebrow,
+.hero-actions {
+  justify-content: center;
+}
+
+.hero-content h1,
+.hero-content p,
+.hero-stats {
+  margin-inline: auto;
+}
+
+/* Celular: cards de destaque e MVP centralizados */
+.feature-card {
+  text-align: center;
+}
+
+.feature-card .icon {
+  margin-inline: auto;
+}
+
+.mvp-card {
+  align-items: center;
+  text-align: center;
+}
+
+.mvp-info .eyebrow,
+.mvp-stats {
+  justify-content: center;
+}
+
+@media (min-width: 761px) {
+  .feature-card {
+    text-align: left;
+  }
+
+  .feature-card .icon {
+    margin-inline: 0;
+  }
+
+  .mvp-card {
+    text-align: left;
+  }
+
+  .mvp-info .eyebrow,
+  .mvp-stats {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 981px) {
+  .hero-content {
+    text-align: left;
+  }
+
+  .hero-content .eyebrow,
+  .hero-actions {
+    justify-content: flex-start;
+  }
+
+  .hero-content h1,
+  .hero-content p,
+  .hero-stats {
+    margin-inline: 0;
+  }
+}
