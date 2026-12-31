@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Landing page oficial do Pegasus Volley Club, equipe esportiva de vôlei." />
   <title>Pegasus Volley Club | Landing Page</title>
+  <meta name="theme-color" content="#070412" />
+  <link rel="icon" type="image/webp" href="assets/img/pegasus-logo.webp" />
+  <link rel="apple-touch-icon" href="assets/img/pegasus-logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Pegasus Volley Club | Landing Page" />
+  <meta property="og:description" content="Landing page oficial do Pegasus Volley Club, equipe esportiva de vôlei." />
+  <meta property="og:image" content="assets/img/pegasus-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,23 +22,22 @@
 </head>
 <body>
   <div class="noise"></div>
-  <canvas id="particles-bg" class="particles-bg" aria-hidden="true"></canvas>
   <div class="cursor-glow" aria-hidden="true"></div>
 
   <header class="site-header" id="topo">
     <nav class="navbar container" aria-label="Menu principal">
       <a class="brand" href="#topo" aria-label="Pegasus Volley Club - início">
-        <img src="assets/img/pegasus-logo.png" alt="Logo Pegasus Volley Club"  onerror="this.style.display='none'" />
+        <img src="assets/img/pegasus-logo.webp" alt="Logo Pegasus Volley Club" width="54" height="54"  onerror="this.style.display='none'" />
         <span>Pegasus VC</span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <div class="nav-links">
+      <div class="nav-links" id="menu-principal">
         <a href="#sobre">Sobre</a>
         <a href="#equipes">Equipes</a>
         <a href="#jogos">Jogos</a>
@@ -79,7 +86,7 @@
 
         <div class="hero-card reveal">
           <div class="logo-frame gsap-float-target">
-            <img src="assets/img/pegasus-logo.png" alt="Escudo do Pegasus Volley Club"  onerror="this.style.display='none'" />
+            <img src="assets/img/pegasus-logo.webp" alt="Escudo do Pegasus Volley Club" width="640" height="640" fetchpriority="high"  onerror="this.style.display='none'" />
           </div>
           <div class="floating-badge badge-left">Ataque forte</div>
           <div class="floating-badge badge-right">Defesa sólida</div>
@@ -119,10 +126,31 @@
             </div>
 
             <div class="video-card">
+              <!--
+                ==========================================================================
+                COMO TROCAR O VÍDEO (usando YouTube "não listado")
+                ==========================================================================
+                1. Suba o vídeo no YouTube (Estúdio do Criador > Enviar vídeo).
+                2. Em "Visibilidade", escolha "Não listado" -- assim ele não aparece em
+                   busca nem no seu canal público; só quem tiver o link consegue ver.
+                3. Copie o link do vídeo, algo como:
+                     https://www.youtube.com/watch?v=XXXXXXXXXXX
+                4. Pegue só o código depois do "v=" (é o ID do vídeo).
+                5. Troque SEU_ID_DO_VIDEO logo abaixo (no src do iframe) por esse código.
 
+                Prefere voltar a hospedar o arquivo de vídeo no seu próprio servidor
+                (sem YouTube)? Apague o <iframe> abaixo e cole isto no lugar:
+
+                  <video controls preload="metadata" poster="assets/img/video-poster-pegasus.jpg">
+                    <source src="assets/video/apresentacao-pegasus.mp4" type="video/mp4" />
+                    Seu navegador não suporta a reprodução de vídeo.
+                  </video>
+                ==========================================================================
+              -->
                <iframe
                   src="https://www.youtube.com/embed/RptOwKrH4Zo?playsinline=1&vq=hd1080"
                   title="Apresentação oficial do Pegasus"
+                  loading="lazy"
                   frameborder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowfullscreen>
@@ -135,19 +163,19 @@
 
     <section class="section features">
       <div class="container cards-grid">
-        <article class="feature-card">
+        <article class="feature-card reveal">
           <div class="icon">⚡</div>
           <h3>Ritmo intenso</h3>
           <p>Jogadas rápidas, movimentação constante e pressão no adversário.</p>
         </article>
 
-        <article class="feature-card">
+        <article class="feature-card reveal">
           <div class="icon">🛡️</div>
           <h3>Defesa organizada</h3>
           <p>Cobertura, comunicação e leitura de jogo para segurar pontos decisivos.</p>
         </article>
 
-        <article class="feature-card">
+        <article class="feature-card reveal">
           <div class="icon">🏐</div>
           <h3>Jogo coletivo</h3>
           <p>Todo ponto nasce da união: saque, passe, levantamento, ataque e bloqueio.</p>
@@ -170,7 +198,7 @@
           <div class="carousel-viewport">
             <div class="carousel-track">
               <article class="team-slide is-active">
-                <img src="assets/img/time-masculino.jpeg" alt="Time masculino Pegasus Volley Club"  onerror="this.style.display='none'" />
+                <img src="assets/img/time-masculino.webp" loading="lazy" decoding="async" alt="Time masculino Pegasus Volley Club"  onerror="this.style.display='none'" />
                 <div class="team-slide-content">
                   <span>Categoria</span>
                   <h3>Time Masculino</h3>
@@ -180,7 +208,7 @@
               </article>
 
               <article class="team-slide">
-                <img src="assets/img/time-feminino.jpeg" alt="Time feminino Pegasus Volley Club"  onerror="this.style.display='none'" />
+                <img src="assets/img/time-feminino.webp" loading="lazy" decoding="async" alt="Time feminino Pegasus Volley Club"  onerror="this.style.display='none'" />
                 <div class="team-slide-content">
                   <span>Categoria</span>
                   <h3>Time Feminino</h3>
@@ -190,7 +218,7 @@
               </article>
 
               <article class="team-slide">
-                <img src="assets/img/time-misto.jpeg" alt="Time misto Pegasus Volley Club"  onerror="this.style.display='none'" />
+                <img src="assets/img/time-misto.webp" loading="lazy" decoding="async" alt="Time misto Pegasus Volley Club"  onerror="this.style.display='none'" />
                 <div class="team-slide-content">
                   <span>Categoria</span>
                   <h3>Time Misto</h3>
@@ -295,7 +323,7 @@
           PARA COLOCAR UMA FOTO: troque a linha
             <span class="player-icon" aria-hidden="true">👤</span>
           por
-            <img src="assets/img/atletas/nome-do-arquivo.jpg" alt="Foto de Fulano" onerror="this.remove()">
+            <img src="assets/img/atletas/nome-do-arquivo.jpg" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
           O arquivo de imagem precisa estar de verdade dentro de assets/img/atletas/
           (mesmo nome, maiúsculas/minúsculas importam). Se o arquivo não existir ou o
           link estiver errado, a imagem some sozinha sem quebrar a página.
@@ -306,7 +334,7 @@
           <!-- ===== TIME MASCULINO ===== -->
           <article class="player-card" data-team="masculino" data-position="ponteiro">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante01.jpeg" alt="Foto de Fulano" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante01.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
               <span class="player-number">#7</span>
             </div>
             <div class="player-info">
@@ -318,7 +346,7 @@
 
           <article class="player-card" data-team="masculino" data-position="levantador">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante02.jpeg" alt="Foto de Fulano" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante02.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
               <span class="player-number">#10</span>
             </div>
             <div class="player-info">
@@ -330,7 +358,7 @@
 
           <article class="player-card" data-team="masculino" data-position="central">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante05.jpeg" alt="Foto de Fulano" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante05.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
               <span class="player-number">#12</span>
             </div>
             <div class="player-info">
@@ -342,7 +370,7 @@
 
           <article class="player-card" data-team="masculino" data-position="libero">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante02.jpeg" alt="Foto de Fulano" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante02.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
               <span class="player-number">#1</span>
             </div>
             <div class="player-info">
@@ -354,7 +382,7 @@
 
           <article class="player-card" data-team="masculino" data-position="oposto">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante03.jpeg" alt="Foto de Fulano" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante03.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
               <span class="player-number">#8</span>
             </div>
             <div class="player-info">
@@ -366,7 +394,7 @@
 
           <article class="player-card" data-team="masculino" data-position="ponteiro">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante04.jpeg" alt="Foto de Fulano" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante04.webp" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
               <span class="player-number">#3</span>
             </div>
             <div class="player-info">
@@ -379,7 +407,7 @@
           <!-- ===== TIME FEMININO ===== -->
           <article class="player-card" data-team="feminino" data-position="ponteiro">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante03.jpeg" alt="Foto da Atleta" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante03.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
               <span class="player-number">#4</span>
             </div>
             <div class="player-info">
@@ -391,7 +419,7 @@
 
           <article class="player-card" data-team="feminino" data-position="levantador">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante01.jpeg" alt="Foto da Atleta" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante01.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
               <span class="player-number">#9</span>
             </div>
             <div class="player-info">
@@ -403,7 +431,7 @@
 
           <article class="player-card" data-team="feminino" data-position="libero">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante04.jpeg" alt="Foto da Atleta" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante04.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
               <span class="player-number">#6</span>
             </div>
             <div class="player-info">
@@ -415,7 +443,7 @@
 
           <article class="player-card" data-team="feminino" data-position="central">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante05.jpeg" alt="Foto da Atleta" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante05.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
               <span class="player-number">#11</span>
             </div>
             <div class="player-info">
@@ -427,7 +455,7 @@
 
           <article class="player-card" data-team="feminino" data-position="oposto">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante02.jpeg" alt="Foto da Atleta" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante02.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
               <span class="player-number">#2</span>
             </div>
             <div class="player-info">
@@ -440,7 +468,7 @@
           <!-- ===== TIME MISTO ===== -->
           <article class="player-card" data-team="misto" data-position="ponteiro">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante04.jpeg" alt="Foto do Atleta" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante04.webp" loading="lazy" decoding="async" alt="Foto do Atleta" onerror="this.remove()">
               <span class="player-number">#5</span>
             </div>
             <div class="player-info">
@@ -452,7 +480,7 @@
 
           <article class="player-card" data-team="misto" data-position="levantador">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante02.jpeg" alt="Foto do Atleta" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante02.webp" loading="lazy" decoding="async" alt="Foto do Atleta" onerror="this.remove()">
               <span class="player-number">#13</span>
             </div>
             <div class="player-info">
@@ -464,7 +492,7 @@
 
           <article class="player-card" data-team="misto" data-position="central">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante03.jpeg" alt="Foto do Atleta" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante03.webp" loading="lazy" decoding="async" alt="Foto do Atleta" onerror="this.remove()">
               <span class="player-number">#14</span>
             </div>
             <div class="player-info">
@@ -476,7 +504,7 @@
 
           <article class="player-card" data-team="misto" data-position="libero">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante04.jpeg" alt="Foto da Atleta" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante04.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
               <span class="player-number">#15</span>
             </div>
             <div class="player-info">
@@ -488,7 +516,7 @@
 
           <article class="player-card" data-team="misto" data-position="oposto">
             <div class="player-photo">
-              <img src="assets/img/atletas/atacante05.jpeg" alt="Foto da Atleta" onerror="this.remove()">
+              <img src="assets/img/atletas/atacante05.webp" loading="lazy" decoding="async" alt="Foto da Atleta" onerror="this.remove()">
               <span class="player-number">#16</span>
             </div>
             <div class="player-info">
@@ -512,7 +540,7 @@
       PARA COLOCAR FOTO: troque a linha
         <span class="mvp-icon" aria-hidden="true">👤</span>
       por
-        <img src="assets/img/atletas/nome-do-arquivo.jpg" alt="Foto de Fulano" onerror="this.remove()">
+        <img src="assets/img/atletas/nome-do-arquivo.jpg" loading="lazy" decoding="async" alt="Foto de Fulano" onerror="this.remove()">
       Use a MESMA pasta assets/img/atletas/ que já usamos no elenco -- se o
       atleta já tem foto lá, é só reaproveitar o mesmo arquivo.
 
@@ -582,8 +610,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-database-compat.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

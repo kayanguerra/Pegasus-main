@@ -71,18 +71,35 @@ function setupVisitorCounterFirebase(counterElements, scopeElements) {
   }
 }
 
+// O SDK do Firebase (~200 KB) só é baixado quando o FIREBASE_CONFIG estiver preenchido.
+// Assim o celular não carrega um script que não seria usado.
+const FIREBASE_SDK_VERSION = "12.15.0";
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
 function setupVisitorCounter() {
   const counterElements = document.querySelectorAll("#visitor-count");
   const scopeElements = document.querySelectorAll("#visitor-scope");
   if (!counterElements.length) return;
 
-  const firebaseSdkLoaded = typeof firebase !== "undefined";
-
-  if (FIREBASE_IS_CONFIGURED && firebaseSdkLoaded) {
-    setupVisitorCounterFirebase(counterElements, scopeElements);
-  } else {
+  if (!FIREBASE_IS_CONFIGURED) {
     setupVisitorCounterLocalFallback(counterElements, scopeElements);
+    return;
   }
+
+  const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+  Promise.all([loadScript(`${base}/firebase-app-compat.js`), loadScript(`${base}/firebase-database-compat.js`)])
+    .then(() => setupVisitorCounterFirebase(counterElements, scopeElements))
+    .catch(() => setupVisitorCounterLocalFallback(counterElements, scopeElements));
 }
 
 setupVisitorCounter();
@@ -103,12 +120,29 @@ if (menuToggle) {
   });
 }
 
+function closeMenu() {
+  body.classList.remove("menu-open");
+  menuToggle?.setAttribute("aria-expanded", "false");
+}
+
 navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    body.classList.remove("menu-open");
-    menuToggle?.setAttribute("aria-expanded", "false");
-  });
+  link.addEventListener("click", closeMenu);
 });
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && body.classList.contains("menu-open")) {
+    closeMenu();
+    menuToggle?.focus();
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (body.classList.contains("menu-open") && !event.target.closest(".navbar")) {
+    closeMenu();
+  }
+});
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const revealElements = document.querySelectorAll(".reveal");
 
@@ -161,16 +195,12 @@ const counterObserver = new IntersectionObserver(
 
 counters.forEach((counter) => counterObserver.observe(counter));
 
-window.addEventListener("scroll", () => {
-  const scrollY = window.scrollY;
-  document.documentElement.style.setProperty("--scroll", scrollY);
-});
 
 
 // ===== Adições: carrossel de equipes e efeitos GSAP =====
 const cursorGlow = document.querySelector(".cursor-glow");
 
-if (cursorGlow) {
+if (cursorGlow && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   window.addEventListener("pointermove", (event) => {
     if (window.gsap) {
       gsap.to(cursorGlow, {
@@ -185,149 +215,6 @@ if (cursorGlow) {
     }
   });
 }
-
-// ===== Fundo de partículas (estilo particles.js, sem dependência externa) =====
-function setupParticlesBackground() {
-  const canvas = document.getElementById("particles-bg");
-  if (!canvas) return;
-
-  const ctx = canvas.getContext("2d");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const COLORS = ["rgba(166, 0, 255,", "rgba(255, 40, 215,", "rgba(97, 244, 255,"];
-  const LINK_DISTANCE = 150;
-  const MOUSE_DISTANCE = 180;
-
-  let width = 0;
-  let height = 0;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let particles = [];
-  let mouse = { x: -9999, y: -9999 };
-  let rafId = null;
-
-  function particleCount() {
-    const area = width * height;
-    return Math.min(90, Math.max(28, Math.round(area / 16000)));
-  }
-
-  function createParticles() {
-    const count = particleCount();
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      radius: Math.random() * 1.8 + 1,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-    }));
-  }
-
-  function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    createParticles();
-  }
-
-  function step() {
-    ctx.clearRect(0, 0, width, height);
-
-    particles.forEach((particle) => {
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-
-      if (particle.x < 0 || particle.x > width) particle.vx *= -1;
-      if (particle.y < 0 || particle.y > height) particle.vy *= -1;
-      particle.x = Math.min(Math.max(particle.x, 0), width);
-      particle.y = Math.min(Math.max(particle.y, 0), height);
-
-      const dxMouse = particle.x - mouse.x;
-      const dyMouse = particle.y - mouse.y;
-      const mouseDistance = Math.hypot(dxMouse, dyMouse);
-      if (mouseDistance < MOUSE_DISTANCE) {
-        const force = (1 - mouseDistance / MOUSE_DISTANCE) * 0.6;
-        particle.x += (dxMouse / (mouseDistance || 1)) * force;
-        particle.y += (dyMouse / (mouseDistance || 1)) * force;
-      }
-    });
-
-    for (let i = 0; i < particles.length; i += 1) {
-      const a = particles[i];
-
-      for (let j = i + 1; j < particles.length; j += 1) {
-        const b = particles[j];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < LINK_DISTANCE) {
-          ctx.strokeStyle = `${a.color} ${0.16 * (1 - dist / LINK_DISTANCE)})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-
-      const mouseDist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-      if (mouseDist < MOUSE_DISTANCE) {
-        ctx.strokeStyle = `${a.color} ${0.28 * (1 - mouseDist / MOUSE_DISTANCE)})`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(mouse.x, mouse.y);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = `${a.color} 0.75)`;
-      ctx.beginPath();
-      ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  function loop() {
-    step();
-    rafId = requestAnimationFrame(loop);
-  }
-
-  resize();
-
-  if (prefersReducedMotion) {
-    step();
-  } else {
-    loop();
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        cancelAnimationFrame(rafId);
-      } else {
-        loop();
-      }
-    });
-  }
-
-  window.addEventListener("pointermove", (event) => {
-    mouse.x = event.clientX;
-    mouse.y = event.clientY;
-  });
-
-  window.addEventListener("pointerleave", () => {
-    mouse.x = -9999;
-    mouse.y = -9999;
-  });
-
-  let resizeTimeout;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(resize, 150);
-  });
-}
-
-setupParticlesBackground();
 
 function setupTeamCarousel() {
   const carousel = document.querySelector(".team-carousel");
@@ -371,8 +258,11 @@ function setupTeamCarousel() {
     dots.forEach((dot, dotIndex) => dot.classList.toggle("is-active", dotIndex === currentIndex));
   }
 
+  let carouselVisible = true;
+
   function startAutoplay() {
     stopAutoplay();
+    if (prefersReducedMotion || !carouselVisible || document.hidden) return;
     autoplay = setInterval(() => updateCarousel(currentIndex + 1), 5200);
   }
 
@@ -400,6 +290,16 @@ function setupTeamCarousel() {
   carousel.addEventListener("mouseenter", stopAutoplay);
   carousel.addEventListener("mouseleave", startAutoplay);
 
+  // Pausa quando o carrossel sai da tela ou a aba fica em segundo plano (economiza bateria no celular)
+  new IntersectionObserver(([entry]) => {
+    carouselVisible = entry.isIntersecting;
+    carouselVisible ? startAutoplay() : stopAutoplay();
+  }).observe(carousel);
+
+  document.addEventListener("visibilitychange", () => {
+    document.hidden ? stopAutoplay() : startAutoplay();
+  });
+
   let touchStartX = 0;
   carousel.addEventListener("touchstart", (event) => {
     touchStartX = event.touches[0].clientX;
@@ -412,7 +312,7 @@ function setupTeamCarousel() {
       updateCarousel(diff > 0 ? currentIndex + 1 : currentIndex - 1);
       startAutoplay();
     }
-  });
+  }, { passive: true });
 
   updateCarousel(0);
   startAutoplay();
@@ -515,7 +415,7 @@ function setupElenco() {
 setupElenco();
 
 function setupGsapEffects() {
-  if (!window.gsap) return;
+  if (!window.gsap || prefersReducedMotion) return;
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -543,7 +443,12 @@ function setupGsapEffects() {
     ease: "sine.inOut",
   });
 
-  gsap.utils.toArray(".feature-card, .match-card, .bento-card, .season-card, .honor-card, .podium-item, .campaign-board").forEach((card) => {
+  // Elementos com a classe .reveal já aparecem pelo IntersectionObserver. Se o GSAP também
+  // animasse eles, ele "animaria até opacity 0" e o card nunca apareceria (era o que acontecia
+  // com os cards de destaque da home e com os troféus/honrarias da página de títulos).
+  gsap.utils.toArray(".feature-card, .match-card, .trophy-card, .season-card, .honor-card, .podium-item, .campaign-board, .champion-highlight")
+    .filter((card) => !card.classList.contains("reveal"))
+    .forEach((card) => {
     gsap.from(card, {
       scrollTrigger: {
         trigger: card,
