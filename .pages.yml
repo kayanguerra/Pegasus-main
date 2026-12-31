@@ -1,0 +1,351 @@
+# Configuração do painel Pages CMS (https://pagescms.org)
+# Cada item abaixo vira um formulário no painel e edita um arquivo da pasta content/.
+# Guia para quem edita: COMO-EDITAR.md
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: atletas
+    label: Atletas (elenco)
+    type: file
+    path: content/atletas.json
+    format: json
+    fields:
+      - name: atletas
+        label: Atletas
+        type: object
+        list: true
+        description: Cada item é um atleta do elenco. Arraste para mudar a ordem.
+        fields:
+          - name: nome
+            label: Nome
+            type: string
+            required: true
+          - name: numero
+            label: Número da camisa
+            type: number
+            options:
+              min: 0
+              max: 99
+          - name: time
+            label: Time
+            type: select
+            required: true
+            options:
+              values:
+                - { value: masculino, label: Masculino }
+                - { value: feminino, label: Feminino }
+          - name: posicao
+            label: Posição
+            type: select
+            required: true
+            options:
+              values:
+                - { value: levantador, label: Levantador(a) }
+                - { value: ponteiro, label: Ponteiro(a) }
+                - { value: oposto, label: Oposto(a) }
+                - { value: central, label: Central }
+                - { value: libero, label: Líbero }
+          - name: altura
+            label: Altura
+            type: string
+            description: "Exemplo: 1,92 m"
+          - name: foto
+            label: Foto
+            type: image
+            description: Foto vertical, de preferência 800×1000.
+            options:
+              extensions: [jpg, jpeg, png, webp]
+              maxsize: 2MB
+
+  - name: jogos
+    label: Próximos jogos
+    type: file
+    path: content/jogos.json
+    format: json
+    fields:
+      - name: jogos
+        label: Jogos
+        type: object
+        list: true
+        fields:
+          - name: quando
+            label: Dia e horário
+            type: string
+            required: true
+            description: "Exemplo: Sáb • 18:00"
+          - name: adversario
+            label: Adversário
+            type: string
+            required: true
+          - name: local
+            label: Local
+            type: string
+          - name: link
+            label: Link (opcional)
+            type: string
+            description: Link do mapa ou da inscrição. Vazio = botão leva ao contato.
+
+  - name: mvp
+    label: MVP da rodada
+    type: file
+    path: content/mvp.json
+    format: json
+    fields:
+      - name: nome
+        label: Nome
+        type: string
+        required: true
+      - name: posicao
+        label: Posição
+        type: select
+        options:
+          values:
+            - { value: levantador, label: Levantador(a) }
+            - { value: ponteiro, label: Ponteiro(a) }
+            - { value: oposto, label: Oposto(a) }
+            - { value: central, label: Central }
+            - { value: libero, label: Líbero }
+      - name: time
+        label: Time
+        type: select
+        options:
+          values:
+            - { value: masculino, label: Masculino }
+            - { value: feminino, label: Feminino }
+      - name: foto
+        label: Foto
+        type: image
+        description: Foto quadrada, de preferência 600×600.
+        options:
+          extensions: [jpg, jpeg, png, webp]
+          maxsize: 2MB
+      - name: nota
+        label: Nota da partida
+        type: number
+        options:
+          min: 0
+          max: 10
+      - name: estatisticas
+        label: Estatísticas
+        type: object
+        list: true
+        fields:
+          - name: rotulo
+            label: Rótulo
+            type: string
+            description: "Exemplo: Pontos"
+          - name: valor
+            label: Valor
+            type: number
+
+  - name: patrocinadores
+    label: Patrocinadores
+    type: file
+    path: content/patrocinadores.json
+    format: json
+    fields:
+      - name: patrocinadores
+        label: Patrocinadores
+        type: object
+        list: true
+        description: Master aparece em destaque. Ouro e Apoio aparecem em grade.
+        fields:
+          - name: nome
+            label: Nome
+            type: string
+            required: true
+          - name: logo
+            label: Logo
+            type: image
+            required: true
+            description: PNG com fundo transparente.
+            options:
+              extensions: [png, webp, svg, jpg, jpeg]
+              maxsize: 1MB
+          - name: link
+            label: Site ou Instagram (opcional)
+            type: string
+          - name: nivel
+            label: Nível
+            type: select
+            required: true
+            options:
+              values:
+                - { value: master, label: Master }
+                - { value: ouro, label: Ouro }
+                - { value: apoio, label: Apoio }
+
+  - name: titulos
+    label: Títulos
+    type: file
+    path: content/titulos.json
+    format: json
+    fields:
+      - name: intro
+        label: Texto do topo da página
+        type: text
+      - name: masculino
+        label: Time masculino
+        type: object
+        fields:
+          - name: estatisticas
+            label: Números
+            type: object
+            fields:
+              - name: titulos
+                label: Títulos conquistados
+                type: number
+              - name: vices
+                label: Vice-campeonatos
+                type: number
+              - name: premios
+                label: Premiações individuais
+                type: number
+          - name: destaque
+            label: Título destaque
+            type: object
+            fields:
+              - name: rotulo
+                label: Rótulo
+                type: string
+              - name: competicao
+                label: Competição
+                type: string
+              - name: ano
+                label: Ano
+                type: string
+              - name: descricao
+                label: Descrição
+                type: text
+              - name: placar
+                label: Placar da final (opcional)
+                type: string
+              - name: adversario
+                label: Adversário da final
+                type: string
+          - name: conquistas
+            label: Conquistas
+            type: object
+            list: true
+            fields:
+              - name: icone
+                label: Ícone (emoji)
+                type: string
+              - name: rotulo
+                label: Rótulo
+                type: string
+                description: "Exemplo: Campeão • 2026"
+              - name: nome
+                label: Nome
+                type: string
+              - name: descricao
+                label: Descrição
+                type: text
+          - name: premiacoes
+            label: Premiações individuais
+            type: object
+            list: true
+            fields:
+              - name: premio
+                label: Prêmio
+                type: string
+              - name: atleta
+                label: Atleta
+                type: string
+              - name: descricao
+                label: Descrição
+                type: text
+      - name: feminino
+        label: Time feminino
+        type: object
+        fields:
+          - name: estatisticas
+            label: Números
+            type: object
+            fields:
+              - name: titulos
+                label: Títulos conquistados
+                type: number
+              - name: vices
+                label: Vice-campeonatos
+                type: number
+              - name: premios
+                label: Premiações individuais
+                type: number
+          - name: destaque
+            label: Título destaque
+            type: object
+            fields:
+              - name: rotulo
+                label: Rótulo
+                type: string
+              - name: competicao
+                label: Competição
+                type: string
+              - name: ano
+                label: Ano
+                type: string
+              - name: descricao
+                label: Descrição
+                type: text
+              - name: placar
+                label: Placar da final (opcional)
+                type: string
+              - name: adversario
+                label: Adversário da final
+                type: string
+          - name: conquistas
+            label: Conquistas
+            type: object
+            list: true
+            fields:
+              - name: icone
+                label: Ícone (emoji)
+                type: string
+              - name: rotulo
+                label: Rótulo
+                type: string
+                description: "Exemplo: Campeã • 2026"
+              - name: nome
+                label: Nome
+                type: string
+              - name: descricao
+                label: Descrição
+                type: text
+          - name: premiacoes
+            label: Premiações individuais
+            type: object
+            list: true
+            fields:
+              - name: premio
+                label: Prêmio
+                type: string
+              - name: atleta
+                label: Atleta
+                type: string
+              - name: descricao
+                label: Descrição
+                type: text
+
+  - name: site
+    label: Contatos e links
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: instagram
+        label: Instagram (link completo)
+        type: string
+      - name: whatsapp
+        label: WhatsApp (link wa.me)
+        type: string
+        description: "Exemplo: https://wa.me/5511999999999"
+      - name: tiktok
+        label: TikTok (link completo)
+        type: string
+      - name: patrocinar_link
+        label: Link do botão "Quero patrocinar"
+        type: string
+        description: Normalmente o mesmo link do WhatsApp.

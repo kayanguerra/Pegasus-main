@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Página de títulos e conquistas do Pegasus Volley Club." />
   <title>Títulos | Pegasus Volley Club</title>
+  <meta name="theme-color" content="#070412" />
+  <link rel="icon" type="image/webp" href="assets/img/pegasus-logo.webp" />
+  <link rel="apple-touch-icon" href="assets/img/pegasus-logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Títulos | Pegasus Volley Club" />
+  <meta property="og:description" content="Página de títulos e conquistas do Pegasus Volley Club." />
+  <meta property="og:image" content="assets/img/pegasus-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,28 +20,31 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body class="titles-page">
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <canvas class="particles" aria-hidden="true"></canvas>
   <div class="noise"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
   <header class="site-header" id="topo">
     <nav class="navbar container" aria-label="Menu principal">
       <a class="brand" href="index.html" aria-label="Pegasus Volley Club - início">
-        <img src="assets/img/pegasus-logo.png" alt="Logo Pegasus Volley Club"  onerror="this.style.display='none'" />
+        <img src="assets/img/pegasus-logo.webp" alt="Logo Pegasus Volley Club" width="54" height="54"  onerror="this.style.display='none'" />
         <span>Pegasus VC</span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <div class="nav-links">
+      <div class="nav-links" id="menu-principal">
         <a href="index.html#sobre">Sobre</a>
         <a href="index.html#equipes">Equipes</a>
         <a href="index.html#jogos">Jogos</a>
         <a href="index.html#atletas">Atletas</a>
         <a href="index.html#mvp">MVP</a>
+        <a href="index.html#patrocinadores">Patrocinadores</a>
         <a href="titulos.html" class="active">Títulos</a>
         <a href="index.html#contato" class="nav-cta">Entrar para o time</a>
       </div>
@@ -46,10 +57,7 @@
         <div class="titles-hero-content reveal">
           <span class="eyebrow">Hall de conquistas</span>
           <h1>Títulos conquistados</h1>
-          <p>
-            Agora a página já está preenchida com exemplos reais de layout para você visualizar
-            como ficariam campeonatos, pódios, premiações e campanhas do Pegasus Volley Club.
-          </p>
+          <p id="titles-intro">Campeonatos, premiações e campanhas do Pegasus Volley Club, separados por time.</p>
 
           <div class="hero-actions">
             <a href="#destaque-titulo" class="btn btn-primary">Ver título destaque</a>
@@ -58,175 +66,47 @@
         </div>
 
         <div class="titles-hero-image reveal">
-          <img src="assets/img/titulos-hero.jpg" alt="Galeria de títulos Pegasus Volley Club"  onerror="this.style.display='none'" />
+          <img src="assets/img/titulos-hero.webp" fetchpriority="high" alt="Galeria de títulos Pegasus Volley Club"  onerror="this.style.display='none'" />
         </div>
       </div>
     </section>
 
-    <section class="section titles-board" id="galeria-titulos">
+    <section class="section title-summary" id="titulos-time">
       <div class="container">
-        <div class="title-stats reveal">
-          <article>
-            <strong data-counter="8">0</strong>
-            <span>Títulos conquistados</span>
-          </article>
-          <article>
-            <strong data-counter="4">0</strong>
-            <span>Vice-campeonatos</span>
-          </article>
-          <article>
-            <strong data-counter="15">0</strong>
-            <span>Premiações individuais</span>
-          </article>
+        <!-- Os títulos vêm de content/titulos.json (Pages CMS). -->
+        <div class="team-tabs titles-tabs reveal" id="titles-tabs" role="tablist" aria-label="Selecionar time">
+          <button type="button" class="tab-btn is-active" data-team="masculino" role="tab" aria-selected="true">Masculino</button>
+          <button type="button" class="tab-btn" data-team="feminino" role="tab" aria-selected="false">Feminino</button>
         </div>
+        <div class="title-stats reveal" id="title-stats" aria-live="polite"></div>
+      </div>
+    </section>
 
-        <div class="section-heading center reveal board-heading">
+    <section class="section champion-section" id="destaque-titulo">
+      <div class="container champion-highlight reveal" id="title-highlight" aria-live="polite"></div>
+    </section>
+
+    <section class="section trophies" id="galeria-titulos">
+      <div class="container">
+        <div class="section-heading center reveal">
           <span class="eyebrow">Galeria</span>
-          <h2>Exemplos de conquistas</h2>
-          <p>
-            Estes cards já estão preenchidos com títulos fictícios para você enxergar o visual completo.
-            Depois é só substituir pelos nomes reais.
-          </p>
+          <h2>Conquistas</h2>
+          <p>Os campeonatos e campanhas do time.</p>
         </div>
 
-        <div class="titles-bento">
-          <article class="bento-card bento-featured" id="destaque-titulo">
-            <span class="eyebrow">Título destaque</span>
-            <h3>Copa Regional Pegasus 2026</h3>
-            <p>
-              Exemplo de área principal para destacar o campeonato mais importante do clube.
-              Troque pelo nome da competição, adversário, placar e campanha reais do time.
-            </p>
+        <div class="trophy-grid trophy-grid-expanded" id="trophy-grid" aria-live="polite"></div>
+      </div>
+    </section>
 
-            <div class="final-score">
-              <div>
-                <span>Final</span>
-                <strong>Pegasus VC</strong>
-              </div>
-
-              <div class="score-number">3 x 2</div>
-
-              <div>
-                <span>Adversário</span>
-                <strong>Titans Volley</strong>
-              </div>
-            </div>
-
-            <div class="bento-trophy">
-              <span class="trophy-glow">🏆</span>
-              <div>
-                <strong>2026</strong>
-                <span>Campeão geral</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="bento-card">
-            <div class="trophy-icon">🥇</div>
-            <span>Campeão • 2026</span>
-            <h3>Torneio Misto Primavera</h3>
-            <p>Equipe mista campeã com forte comunicação, saque agressivo e virada na semifinal.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="trophy-icon">🥈</div>
-            <span>Vice • 2025</span>
-            <h3>Liga Municipal de Vôlei</h3>
-            <p>Vice-campeonato com melhor recepção da competição e defesa muito consistente.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="trophy-icon">🏐</div>
-            <span>Campeão • 2025</span>
-            <h3>Desafio Interclubes</h3>
-            <p>Conquista fora de casa com grande atuação ofensiva e bloqueios decisivos.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="trophy-icon">🛡️</div>
-            <span>Prêmio • 2025</span>
-            <h3>Melhor Defesa</h3>
-            <p>Reconhecimento por cobertura, leitura de jogo e volume defensivo durante o torneio.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="trophy-icon">🔥</div>
-            <span>Campanha • 2024</span>
-            <h3>Sequência Invicta</h3>
-            <p>Oito partidas sem derrota, marcando a evolução competitiva do Pegasus.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="trophy-icon">⭐</div>
-            <span>Destaque • 2024</span>
-            <h3>Melhor Ataque</h3>
-            <p>Premiação coletiva pelo alto aproveitamento nas viradas de bola e contra-ataques.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="trophy-icon">💜</div>
-            <span>Clube • 2024</span>
-            <h3>Espírito Esportivo</h3>
-            <p>Reconhecimento pela postura em quadra, união do elenco e respeito aos adversários.</p>
-          </article>
-        </div>
-
-        <div class="section-heading center reveal sub-heading">
-          <span class="eyebrow">Pódio</span>
-          <h2>Top conquistas</h2>
-        </div>
-
-        <div class="podium reveal">
-          <article class="podium-item second">
-            <span>2º</span>
-            <h3>Liga Municipal</h3>
-            <p>Vice-campeão 2025</p>
-          </article>
-
-          <article class="podium-item first">
-            <span>1º</span>
-            <h3>Copa Regional</h3>
-            <p>Campeão 2026</p>
-          </article>
-
-          <article class="podium-item third">
-            <span>3º</span>
-            <h3>Interclubes</h3>
-            <p>Campeão 2025</p>
-          </article>
-        </div>
-
-        <div class="section-heading center reveal sub-heading">
+    <section class="section honors-section">
+      <div class="container">
+        <div class="section-heading center reveal">
           <span class="eyebrow">Premiações</span>
           <h2>Destaques individuais</h2>
-          <p>Exemplos para MVP, melhor saque, melhor defesa e revelação.</p>
+          <p>MVPs e premiações individuais do time.</p>
         </div>
 
-        <div class="honors-grid">
-          <article class="honor-card">
-            <span>MVP da final</span>
-            <h3>Camisa 10</h3>
-            <p>18 pontos, 5 bloqueios e liderança em quadra.</p>
-          </article>
-
-          <article class="honor-card">
-            <span>Melhor defesa</span>
-            <h3>Líbero Pegasus</h3>
-            <p>Alta consistência na recepção e defesas decisivas.</p>
-          </article>
-
-          <article class="honor-card">
-            <span>Melhor saque</span>
-            <h3>Camisa 07</h3>
-            <p>Sequência de aces em momentos importantes da competição.</p>
-          </article>
-
-          <article class="honor-card">
-            <span>Revelação</span>
-            <h3>Camisa 12</h3>
-            <p>Grande evolução na temporada e presença forte no bloqueio.</p>
-          </article>
-        </div>
+        <div class="honors-grid" id="honors-grid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -257,8 +137,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-database-compat.js"></script>
+  <script src="assets/js/content.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/background.js"></script>
 </body>
 </html>

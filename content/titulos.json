@@ -1,0 +1,51 @@
+{
+  "intro": "Campeonatos, premiações e campanhas do Pegasus Volley Club, separados por time.",
+  "masculino": {
+    "estatisticas": { "titulos": 8, "vices": 4, "premios": 15 },
+    "destaque": {
+      "rotulo": "Título destaque",
+      "competicao": "Copa Regional Pegasus 2026",
+      "ano": "2026",
+      "descricao": "Campanha com 6 vitórias e final decidida no tie-break. (exemplo)",
+      "placar": "3 x 2",
+      "adversario": "Titans Volley"
+    },
+    "conquistas": [
+      { "icone": "🏆", "rotulo": "Campeão • 2026", "nome": "Copa Regional Pegasus", "descricao": "Campanha com 6 vitórias, final decidida no tie-break e destaque coletivo." },
+      { "icone": "🥈", "rotulo": "Vice • 2025", "nome": "Liga Municipal de Vôlei", "descricao": "Vice-campeonato com melhor recepção da competição e defesa muito consistente." },
+      { "icone": "🏐", "rotulo": "Campeão • 2025", "nome": "Desafio Interclubes", "descricao": "Conquista fora de casa com grande atuação ofensiva e bloqueios decisivos." },
+      { "icone": "🛡️", "rotulo": "Prêmio • 2025", "nome": "Melhor Defesa", "descricao": "Reconhecimento por cobertura, leitura de jogo e volume defensivo durante o torneio." },
+      { "icone": "🔥", "rotulo": "Campanha • 2024", "nome": "Sequência Invicta", "descricao": "Oito partidas sem derrota, marcando a evolução competitiva do Pegasus." },
+      { "icone": "⭐", "rotulo": "Destaque • 2024", "nome": "Melhor Ataque", "descricao": "Premiação coletiva pelo alto aproveitamento nas viradas de bola e contra-ataques." },
+      { "icone": "💜", "rotulo": "Clube • 2024", "nome": "Espírito Esportivo", "descricao": "Reconhecimento pela postura em quadra, união do elenco e respeito aos adversários." }
+    ],
+    "premiacoes": [
+      { "premio": "MVP da final", "atleta": "Camisa 10", "descricao": "18 pontos, 5 bloqueios e liderança em quadra." },
+      { "premio": "Melhor defesa", "atleta": "Líbero Pegasus", "descricao": "Alta consistência na recepção e defesas decisivas." },
+      { "premio": "Melhor saque", "atleta": "Camisa 07", "descricao": "Sequência de aces em momentos importantes da competição." },
+      { "premio": "Revelação", "atleta": "Camisa 12", "descricao": "Grande evolução na temporada e presença forte no bloqueio." }
+    ]
+  },
+  "feminino": {
+    "estatisticas": { "titulos": 5, "vices": 2, "premios": 9 },
+    "destaque": {
+      "rotulo": "Título destaque",
+      "competicao": "Torneio Primavera 2026",
+      "ano": "2026",
+      "descricao": "Campanha invicta com defesa rápida e muita precisão na construção das jogadas. (exemplo)",
+      "placar": "3 x 1",
+      "adversario": "Thunder Six"
+    },
+    "conquistas": [
+      { "icone": "🏆", "rotulo": "Campeã • 2026", "nome": "Torneio Primavera", "descricao": "Título invicto com saque agressivo e virada na semifinal. (exemplo)" },
+      { "icone": "🥇", "rotulo": "Campeã • 2025", "nome": "Copa da Cidade", "descricao": "Final vencida por 3 sets a 0 com grande atuação no bloqueio. (exemplo)" },
+      { "icone": "🥈", "rotulo": "Vice • 2025", "nome": "Liga Municipal Feminina", "descricao": "Vice-campeonato com a melhor recepção da competição. (exemplo)" },
+      { "icone": "⭐", "rotulo": "Destaque • 2024", "nome": "Melhor Saque", "descricao": "Premiação coletiva pelo maior número de aces do torneio. (exemplo)" }
+    ],
+    "premiacoes": [
+      { "premio": "MVP da final", "atleta": "Camisa 4", "descricao": "Pontuação decisiva no tie-break. (exemplo)" },
+      { "premio": "Melhor levantadora", "atleta": "Camisa 9", "descricao": "Distribuição precisa durante toda a competição. (exemplo)" },
+      { "premio": "Melhor líbero", "atleta": "Camisa 6", "descricao": "Recepção consistente e defesas espetaculares. (exemplo)" }
+    ]
+  }
+}

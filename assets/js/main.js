@@ -71,18 +71,35 @@ function setupVisitorCounterFirebase(counterElements, scopeElements) {
   }
 }
 
+// O SDK do Firebase (~200 KB) só é baixado quando o FIREBASE_CONFIG estiver preenchido.
+// Assim o celular não carrega um script que não seria usado.
+const FIREBASE_SDK_VERSION = "12.15.0";
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
 function setupVisitorCounter() {
   const counterElements = document.querySelectorAll("#visitor-count");
   const scopeElements = document.querySelectorAll("#visitor-scope");
   if (!counterElements.length) return;
 
-  const firebaseSdkLoaded = typeof firebase !== "undefined";
-
-  if (FIREBASE_IS_CONFIGURED && firebaseSdkLoaded) {
-    setupVisitorCounterFirebase(counterElements, scopeElements);
-  } else {
+  if (!FIREBASE_IS_CONFIGURED) {
     setupVisitorCounterLocalFallback(counterElements, scopeElements);
+    return;
   }
+
+  const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+  Promise.all([loadScript(`${base}/firebase-app-compat.js`), loadScript(`${base}/firebase-database-compat.js`)])
+    .then(() => setupVisitorCounterFirebase(counterElements, scopeElements))
+    .catch(() => setupVisitorCounterLocalFallback(counterElements, scopeElements));
 }
 
 setupVisitorCounter();
@@ -103,14 +120,43 @@ if (menuToggle) {
   });
 }
 
+function closeMenu() {
+  body.classList.remove("menu-open");
+  menuToggle?.setAttribute("aria-expanded", "false");
+}
+
 navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    body.classList.remove("menu-open");
-    menuToggle?.setAttribute("aria-expanded", "false");
-  });
+  link.addEventListener("click", closeMenu);
 });
 
-const revealElements = document.querySelectorAll(".reveal");
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && body.classList.contains("menu-open")) {
+    closeMenu();
+    menuToggle?.focus();
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (body.classList.contains("menu-open") && !event.target.closest(".navbar")) {
+    closeMenu();
+  }
+});
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ===== Conteúdo vindo de content/*.json (editado pelo Pages CMS) =====
+function loadContent(name) {
+  return fetch(`content/${name}.json`, { cache: "no-cache" }).then((response) => {
+    if (!response.ok) throw new Error(`content/${name}.json: HTTP ${response.status}`);
+    return response.json();
+  });
+}
+
+function showContentError(container, message) {
+  if (!container) return;
+  container.innerHTML = `<p class="content-error">${message}</p>`;
+  console.error(message);
+}
 
 const revealObserver = new IntersectionObserver(
   (entries) => {
@@ -126,9 +172,7 @@ const revealObserver = new IntersectionObserver(
   }
 );
 
-revealElements.forEach((element) => revealObserver.observe(element));
 
-const counters = document.querySelectorAll("[data-counter]");
 
 const counterObserver = new IntersectionObserver(
   (entries) => {
@@ -159,18 +203,23 @@ const counterObserver = new IntersectionObserver(
   }
 );
 
-counters.forEach((counter) => counterObserver.observe(counter));
+// Liga as animações de entrada e os contadores em tudo que existe dentro de "root".
+// Chamado no carregamento e de novo sempre que uma seção é montada a partir do JSON.
+function onContentReady(root) {
+  const scope = root || document;
+  scope.querySelectorAll(".reveal:not(.is-visible)").forEach((element) => revealObserver.observe(element));
+  scope.querySelectorAll("[data-counter]").forEach((counter) => counterObserver.observe(counter));
+  if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+}
 
-window.addEventListener("scroll", () => {
-  const scrollY = window.scrollY;
-  document.documentElement.style.setProperty("--scroll", scrollY);
-});
+onContentReady(document);
+
 
 
 // ===== Adições: carrossel de equipes e efeitos GSAP =====
 const cursorGlow = document.querySelector(".cursor-glow");
 
-if (cursorGlow) {
+if (cursorGlow && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   window.addEventListener("pointermove", (event) => {
     if (window.gsap) {
       gsap.to(cursorGlow, {
@@ -185,149 +234,6 @@ if (cursorGlow) {
     }
   });
 }
-
-// ===== Fundo de partículas (estilo particles.js, sem dependência externa) =====
-function setupParticlesBackground() {
-  const canvas = document.getElementById("particles-bg");
-  if (!canvas) return;
-
-  const ctx = canvas.getContext("2d");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const COLORS = ["rgba(166, 0, 255,", "rgba(255, 40, 215,", "rgba(97, 244, 255,"];
-  const LINK_DISTANCE = 150;
-  const MOUSE_DISTANCE = 180;
-
-  let width = 0;
-  let height = 0;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let particles = [];
-  let mouse = { x: -9999, y: -9999 };
-  let rafId = null;
-
-  function particleCount() {
-    const area = width * height;
-    return Math.min(90, Math.max(28, Math.round(area / 16000)));
-  }
-
-  function createParticles() {
-    const count = particleCount();
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      radius: Math.random() * 1.8 + 1,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-    }));
-  }
-
-  function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    createParticles();
-  }
-
-  function step() {
-    ctx.clearRect(0, 0, width, height);
-
-    particles.forEach((particle) => {
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-
-      if (particle.x < 0 || particle.x > width) particle.vx *= -1;
-      if (particle.y < 0 || particle.y > height) particle.vy *= -1;
-      particle.x = Math.min(Math.max(particle.x, 0), width);
-      particle.y = Math.min(Math.max(particle.y, 0), height);
-
-      const dxMouse = particle.x - mouse.x;
-      const dyMouse = particle.y - mouse.y;
-      const mouseDistance = Math.hypot(dxMouse, dyMouse);
-      if (mouseDistance < MOUSE_DISTANCE) {
-        const force = (1 - mouseDistance / MOUSE_DISTANCE) * 0.6;
-        particle.x += (dxMouse / (mouseDistance || 1)) * force;
-        particle.y += (dyMouse / (mouseDistance || 1)) * force;
-      }
-    });
-
-    for (let i = 0; i < particles.length; i += 1) {
-      const a = particles[i];
-
-      for (let j = i + 1; j < particles.length; j += 1) {
-        const b = particles[j];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < LINK_DISTANCE) {
-          ctx.strokeStyle = `${a.color} ${0.16 * (1 - dist / LINK_DISTANCE)})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-
-      const mouseDist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-      if (mouseDist < MOUSE_DISTANCE) {
-        ctx.strokeStyle = `${a.color} ${0.28 * (1 - mouseDist / MOUSE_DISTANCE)})`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(mouse.x, mouse.y);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = `${a.color} 0.75)`;
-      ctx.beginPath();
-      ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  function loop() {
-    step();
-    rafId = requestAnimationFrame(loop);
-  }
-
-  resize();
-
-  if (prefersReducedMotion) {
-    step();
-  } else {
-    loop();
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        cancelAnimationFrame(rafId);
-      } else {
-        loop();
-      }
-    });
-  }
-
-  window.addEventListener("pointermove", (event) => {
-    mouse.x = event.clientX;
-    mouse.y = event.clientY;
-  });
-
-  window.addEventListener("pointerleave", () => {
-    mouse.x = -9999;
-    mouse.y = -9999;
-  });
-
-  let resizeTimeout;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(resize, 150);
-  });
-}
-
-setupParticlesBackground();
 
 function setupTeamCarousel() {
   const carousel = document.querySelector(".team-carousel");
@@ -371,8 +277,11 @@ function setupTeamCarousel() {
     dots.forEach((dot, dotIndex) => dot.classList.toggle("is-active", dotIndex === currentIndex));
   }
 
+  let carouselVisible = true;
+
   function startAutoplay() {
     stopAutoplay();
+    if (prefersReducedMotion || !carouselVisible || document.hidden) return;
     autoplay = setInterval(() => updateCarousel(currentIndex + 1), 5200);
   }
 
@@ -400,6 +309,16 @@ function setupTeamCarousel() {
   carousel.addEventListener("mouseenter", stopAutoplay);
   carousel.addEventListener("mouseleave", startAutoplay);
 
+  // Pausa quando o carrossel sai da tela ou a aba fica em segundo plano (economiza bateria no celular)
+  new IntersectionObserver(([entry]) => {
+    carouselVisible = entry.isIntersecting;
+    carouselVisible ? startAutoplay() : stopAutoplay();
+  }).observe(carousel);
+
+  document.addEventListener("visibilitychange", () => {
+    document.hidden ? stopAutoplay() : startAutoplay();
+  });
+
   let touchStartX = 0;
   carousel.addEventListener("touchstart", (event) => {
     touchStartX = event.touches[0].clientX;
@@ -412,7 +331,7 @@ function setupTeamCarousel() {
       updateCarousel(diff > 0 ? currentIndex + 1 : currentIndex - 1);
       startAutoplay();
     }
-  });
+  }, { passive: true });
 
   updateCarousel(0);
   startAutoplay();
@@ -421,13 +340,17 @@ function setupTeamCarousel() {
 setupTeamCarousel();
 
 // ===== Elenco filtrável (time + posição) =====
-// Os atletas ficam direto no HTML (index.html, dentro de #elenco-grid).
-// Este script só lê o que já está lá e monta os botões de filtro -- não precisa
-// editar nada aqui quando adicionar, remover ou mudar um atleta.
-const TEAM_LABELS = { masculino: "Masculino", feminino: "Feminino", misto: "Misto" };
+// Os atletas vêm de content/atletas.json. initElenco() monta os cards e depois
+// setupElenco() lê os cards da página e monta os botões de filtro.
+const TEAM_LABELS = window.PegasusContent ? window.PegasusContent.TEAM_LABELS : { masculino: "Masculino", feminino: "Feminino" };
 
 // Ordem fixa das abas de posição -- sempre igual, não importa a ordem no HTML.
 const POSITION_ORDER = ["levantador", "ponteiro", "oposto", "central", "libero"];
+
+// Escapa texto antes de montar HTML (os dados vêm do painel / JSON).
+function esc(value) {
+  return window.PegasusContent ? window.PegasusContent.escapeHtml(value) : String(value ?? "").replace(/[&<>"']/g, "");
+}
 
 function setupElenco() {
   const teamTabsEl = document.getElementById("team-tabs");
@@ -451,7 +374,7 @@ function setupElenco() {
         const count = cardsOfTeam(team).length;
         const active = team === currentTeam ? "is-active" : "";
         const label = TEAM_LABELS[team] || team;
-        return `<button type="button" class="tab-btn ${active}" data-team="${team}" role="tab" aria-selected="${team === currentTeam}">${label} (${count})</button>`;
+        return `<button type="button" class="tab-btn ${active}" data-team="${esc(team)}" role="tab" aria-selected="${team === currentTeam}">${esc(label)} (${count})</button>`;
       })
       .join("");
   }
@@ -469,7 +392,7 @@ function setupElenco() {
       const labelEl = matching[0].querySelector(".player-position");
       const label = labelEl ? labelEl.textContent : position;
       const active = currentPosition === position ? "is-active" : "";
-      html += `<button type="button" class="tab-btn ${active}" data-position="${position}" role="tab" aria-selected="${currentPosition === position}">${label} (${matching.length})</button>`;
+      html += `<button type="button" class="tab-btn ${active}" data-position="${esc(position)}" role="tab" aria-selected="${currentPosition === position}">${esc(label)} (${matching.length})</button>`;
     });
 
     positionTabsEl.innerHTML = html;
@@ -486,7 +409,7 @@ function setupElenco() {
     });
 
     const teamLabel = TEAM_LABELS[currentTeam] || currentTeam;
-    statusEl.innerHTML = `Mostrando <strong>${visibleCount}</strong> atleta${visibleCount === 1 ? "" : "s"} do time <strong>${teamLabel}</strong>`;
+    statusEl.innerHTML = `Mostrando <strong>${visibleCount}</strong> atleta${visibleCount === 1 ? "" : "s"} do time <strong>${esc(teamLabel)}</strong>`;
   }
 
   teamTabsEl.addEventListener("click", (event) => {
@@ -512,10 +435,138 @@ function setupElenco() {
   applyFilter();
 }
 
-setupElenco();
+function initElenco() {
+  const grid = document.getElementById("elenco-grid");
+  if (!grid || !window.PegasusContent) return;
+
+  loadContent("atletas")
+    .then((data) => {
+      const atletas = Array.isArray(data.atletas) ? data.atletas : [];
+      if (!atletas.length) {
+        grid.innerHTML = `<p class="content-empty">O elenco ainda não foi cadastrado.</p>`;
+        return;
+      }
+      grid.innerHTML = atletas.map(window.PegasusContent.renderAthleteCard).join("");
+      setupElenco();
+      onContentReady(grid);
+    })
+    .catch(() => showContentError(grid, "Não foi possível carregar o elenco agora."));
+}
+
+initElenco();
+
+// ===== Próximos jogos e MVP (content/jogos.json, content/mvp.json) =====
+function initGamesAndMvp() {
+  if (!window.PegasusContent) return;
+  const matchList = document.getElementById("match-list");
+  const mvpCard = document.getElementById("mvp-card");
+
+  if (matchList) {
+    loadContent("jogos")
+      .then((data) => {
+        matchList.innerHTML = window.PegasusContent.renderMatches(data.jogos);
+      })
+      .catch(() => showContentError(matchList, "Não foi possível carregar os próximos jogos agora."));
+  }
+
+  if (mvpCard) {
+    loadContent("mvp")
+      .then((data) => {
+        mvpCard.innerHTML = window.PegasusContent.renderMvp(data);
+      })
+      .catch(() => showContentError(mvpCard, "Não foi possível carregar o MVP da rodada agora."));
+  }
+}
+
+initGamesAndMvp();
+
+// ===== Patrocinadores e links de contato (content/patrocinadores.json, content/site.json) =====
+function initSponsors() {
+  const list = document.getElementById("sponsors-list");
+  if (!list || !window.PegasusContent) return;
+
+  loadContent("patrocinadores")
+    .then((data) => {
+      list.innerHTML = window.PegasusContent.renderSponsors(data.patrocinadores);
+    })
+    .catch(() => showContentError(list, "Não foi possível carregar os patrocinadores agora."));
+}
+
+function applySiteLinks() {
+  const links = document.querySelectorAll("[data-site-link]");
+  if (!links.length || !window.PegasusContent) return;
+
+  loadContent("site")
+    .then((site) => {
+      links.forEach((link) => {
+        const url = window.PegasusContent.safeUrl(site[link.dataset.siteLink]);
+        if (url) link.href = url;
+      });
+    })
+    .catch(() => {
+      // Sem site.json os botões continuam com os links escritos no HTML.
+    });
+}
+
+initSponsors();
+applySiteLinks();
+
+// ===== Página de títulos: abas Masculino | Feminino (content/titulos.json) =====
+function initTitles() {
+  const tabs = document.getElementById("titles-tabs");
+  if (!tabs || !window.PegasusContent) return;
+
+  const C = window.PegasusContent;
+  const targets = {
+    stats: document.getElementById("title-stats"),
+    highlight: document.getElementById("title-highlight"),
+    trophies: document.getElementById("trophy-grid"),
+    honors: document.getElementById("honors-grid"),
+  };
+  const intro = document.getElementById("titles-intro");
+  const teams = ["masculino", "feminino"];
+
+  function teamFromHash() {
+    const hash = location.hash.replace("#", "");
+    return teams.includes(hash) ? hash : "masculino";
+  }
+
+  loadContent("titulos")
+    .then((data) => {
+      if (intro && data.intro) intro.textContent = data.intro;
+
+      function render(team, updateHash) {
+        const teamData = data[team] || {};
+        targets.stats.innerHTML = C.renderTitleStats(teamData);
+        targets.highlight.innerHTML = C.renderTitleHighlight(teamData);
+        targets.trophies.innerHTML = C.renderTrophies(teamData);
+        targets.honors.innerHTML = C.renderHonors(teamData);
+
+        tabs.querySelectorAll("[data-team]").forEach((button) => {
+          const active = button.dataset.team === team;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-selected", String(active));
+        });
+
+        if (updateHash) history.replaceState(null, "", `#${team}`);
+        Object.values(targets).forEach((target) => onContentReady(target));
+      }
+
+      tabs.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-team]");
+        if (button) render(button.dataset.team, true);
+      });
+
+      window.addEventListener("hashchange", () => render(teamFromHash(), false));
+      render(teamFromHash(), false);
+    })
+    .catch(() => showContentError(targets.stats, "Não foi possível carregar os títulos agora."));
+}
+
+initTitles();
 
 function setupGsapEffects() {
-  if (!window.gsap) return;
+  if (!window.gsap || prefersReducedMotion) return;
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -543,7 +594,12 @@ function setupGsapEffects() {
     ease: "sine.inOut",
   });
 
-  gsap.utils.toArray(".feature-card, .match-card, .bento-card, .season-card, .honor-card, .podium-item, .campaign-board").forEach((card) => {
+  // Elementos com a classe .reveal já aparecem pelo IntersectionObserver. Se o GSAP também
+  // animasse eles, ele "animaria até opacity 0" e o card nunca apareceria (era o que acontecia
+  // com os cards de destaque da home e com os troféus/honrarias da página de títulos).
+  gsap.utils.toArray(".feature-card, .match-card, .trophy-card, .season-card, .honor-card, .campaign-board, .champion-highlight")
+    .filter((card) => !card.classList.contains("reveal"))
+    .forEach((card) => {
     gsap.from(card, {
       scrollTrigger: {
         trigger: card,
