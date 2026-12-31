@@ -1,0 +1,12 @@
+{
+  "nome": "Nome do Atleta",
+  "posicao": "ponteiro",
+  "time": "masculino",
+  "foto": "",
+  "nota": 9.8,
+  "estatisticas": [
+    { "rotulo": "Pontos", "valor": 18 },
+    { "rotulo": "Bloqueios", "valor": 5 },
+    { "rotulo": "Aces", "valor": 3 }
+  ]
+}
