@@ -506,6 +506,60 @@ function applySiteLinks() {
 initSponsors();
 applySiteLinks();
 
+// ===== Página de títulos: abas Masculino | Feminino (content/titulos.json) =====
+function initTitles() {
+  const tabs = document.getElementById("titles-tabs");
+  if (!tabs || !window.PegasusContent) return;
+
+  const C = window.PegasusContent;
+  const targets = {
+    stats: document.getElementById("title-stats"),
+    highlight: document.getElementById("title-highlight"),
+    trophies: document.getElementById("trophy-grid"),
+    honors: document.getElementById("honors-grid"),
+  };
+  const intro = document.getElementById("titles-intro");
+  const teams = ["masculino", "feminino"];
+
+  function teamFromHash() {
+    const hash = location.hash.replace("#", "");
+    return teams.includes(hash) ? hash : "masculino";
+  }
+
+  loadContent("titulos")
+    .then((data) => {
+      if (intro && data.intro) intro.textContent = data.intro;
+
+      function render(team, updateHash) {
+        const teamData = data[team] || {};
+        targets.stats.innerHTML = C.renderTitleStats(teamData);
+        targets.highlight.innerHTML = C.renderTitleHighlight(teamData);
+        targets.trophies.innerHTML = C.renderTrophies(teamData);
+        targets.honors.innerHTML = C.renderHonors(teamData);
+
+        tabs.querySelectorAll("[data-team]").forEach((button) => {
+          const active = button.dataset.team === team;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-selected", String(active));
+        });
+
+        if (updateHash) history.replaceState(null, "", `#${team}`);
+        Object.values(targets).forEach((target) => onContentReady(target));
+      }
+
+      tabs.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-team]");
+        if (button) render(button.dataset.team, true);
+      });
+
+      window.addEventListener("hashchange", () => render(teamFromHash(), false));
+      render(teamFromHash(), false);
+    })
+    .catch(() => showContentError(targets.stats, "Não foi possível carregar os títulos agora."));
+}
+
+initTitles();
+
 function setupGsapEffects() {
   if (!window.gsap || prefersReducedMotion) return;
 
@@ -538,7 +592,7 @@ function setupGsapEffects() {
   // Elementos com a classe .reveal já aparecem pelo IntersectionObserver. Se o GSAP também
   // animasse eles, ele "animaria até opacity 0" e o card nunca apareceria (era o que acontecia
   // com os cards de destaque da home e com os troféus/honrarias da página de títulos).
-  gsap.utils.toArray(".feature-card, .match-card, .trophy-card, .season-card, .honor-card, .podium-item, .campaign-board, .champion-highlight")
+  gsap.utils.toArray(".feature-card, .match-card, .trophy-card, .season-card, .honor-card, .campaign-board, .champion-highlight")
     .filter((card) => !card.classList.contains("reveal"))
     .forEach((card) => {
     gsap.from(card, {

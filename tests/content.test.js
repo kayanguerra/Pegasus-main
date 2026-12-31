@@ -134,3 +134,52 @@ test("renderMatches ignora link perigoso", () => {
   assert.doesNotMatch(html, /javascript/i);
   assert.match(html, /href="#contato"/);
 });
+
+// ----- Etapa 5: títulos por time -----
+const TEAM = {
+  estatisticas: { titulos: 8, vices: 4, premios: 15 },
+  destaque: { rotulo: "Título destaque", competicao: "Copa <Regional>", ano: "2026", descricao: "Final no tie-break.", placar: "3 x 2", adversario: "Titans Volley" },
+  conquistas: [{ icone: "🏆", rotulo: "Campeão • 2026", nome: "Copa Regional", descricao: "6 vitórias." }],
+  premiacoes: [{ premio: "MVP da final", atleta: "Camisa 10 & cia", descricao: "18 pontos." }],
+};
+
+test("renderTitleStats usa contadores animados", () => {
+  const html = C.renderTitleStats(TEAM);
+  assert.match(html, /data-counter="8"[^>]*>0<\/strong><span>Títulos conquistados/);
+  assert.match(html, /data-counter="4"/);
+  assert.match(html, /data-counter="15"/);
+});
+
+test("renderTitleStats sem números mostra zero", () => {
+  assert.match(C.renderTitleStats({}), /data-counter="0"/);
+  assert.doesNotMatch(C.renderTitleStats({}), /undefined|NaN/);
+});
+
+test("renderTitleHighlight monta destaque com placar e escapa texto", () => {
+  const html = C.renderTitleHighlight(TEAM);
+  assert.match(html, /Copa &lt;Regional&gt;/);
+  assert.match(html, /class="final-score"/);
+  assert.match(html, /class="score-number">3 x 2</);
+  assert.match(html, /Titans Volley/);
+  assert.match(html, /<strong>2026<\/strong>/);
+});
+
+test("renderTitleHighlight sem placar não mostra o placar", () => {
+  const html = C.renderTitleHighlight({ destaque: { competicao: "Liga", ano: "2025" } });
+  assert.doesNotMatch(html, /final-score/);
+  assert.doesNotMatch(html, /undefined/);
+});
+
+test("renderTitleHighlight sem destaque mostra aviso", () => {
+  assert.match(C.renderTitleHighlight({}), /Nenhum título destaque cadastrado ainda/);
+});
+
+test("renderTrophies lista conquistas e avisa quando vazio", () => {
+  assert.match(C.renderTrophies(TEAM), /class="trophy-card reveal"[\s\S]*Copa Regional/);
+  assert.match(C.renderTrophies({ conquistas: [] }), /Nenhuma conquista cadastrada ainda/);
+});
+
+test("renderHonors escapa texto e avisa quando vazio", () => {
+  assert.match(C.renderHonors(TEAM), /class="honor-card reveal"[\s\S]*Camisa 10 &amp; cia/);
+  assert.match(C.renderHonors({}), /Nenhuma premiação individual cadastrada ainda/);
+});

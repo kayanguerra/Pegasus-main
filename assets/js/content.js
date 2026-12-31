@@ -161,8 +161,71 @@ ${nota}`;
       .join("");
   }
 
+  // ----- Títulos (um bloco por time: masculino / feminino) -----
+  function toCount(value) {
+    const number = Number(value);
+    return Number.isFinite(number) && number > 0 ? Math.round(number) : 0;
+  }
+
+  function renderTitleStats(team) {
+    const s = (team && team.estatisticas) || {};
+    const item = (value, label) => `<article><strong data-counter="${toCount(value)}">0</strong><span>${label}</span></article>`;
+    return item(s.titulos, "Títulos conquistados") + item(s.vices, "Vice-campeonatos") + item(s.premios, "Premiações individuais");
+  }
+
+  function renderTitleHighlight(team) {
+    const d = team && team.destaque;
+    if (!d || !d.competicao) return `<p class="content-empty">Nenhum título destaque cadastrado ainda.</p>`;
+
+    const score = d.placar
+      ? `<div class="final-score">
+      <div><span>Final</span><strong>Pegasus VC</strong></div>
+      <div class="score-number">${escapeHtml(d.placar)}</div>
+      <div><span>Adversário</span><strong>${escapeHtml(d.adversario)}</strong></div>
+    </div>`
+      : "";
+
+    return `<div class="champion-copy">
+    <span class="eyebrow">${escapeHtml(d.rotulo || "Título destaque")}</span>
+    <h2>${escapeHtml(d.competicao)}</h2>
+    ${d.descricao ? `<p>${escapeHtml(d.descricao)}</p>` : ""}
+    ${score}
+  </div>
+  <div class="champion-trophy">
+    <div class="trophy-glow">🏆</div>
+    <span>Campeão geral</span>
+    <strong>${escapeHtml(d.ano)}</strong>
+  </div>`;
+  }
+
+  function renderTrophies(team) {
+    const list = team && Array.isArray(team.conquistas) ? team.conquistas : [];
+    if (!list.length) return `<p class="content-empty">Nenhuma conquista cadastrada ainda.</p>`;
+    return list
+      .map((c) => `<article class="trophy-card reveal">
+  <div class="trophy-icon">${escapeHtml((c && c.icone) || "🏆")}</div>
+  <span>${escapeHtml(c && c.rotulo)}</span>
+  <h3>${escapeHtml(c && c.nome)}</h3>
+  <p>${escapeHtml(c && c.descricao)}</p>
+</article>`)
+      .join("");
+  }
+
+  function renderHonors(team) {
+    const list = team && Array.isArray(team.premiacoes) ? team.premiacoes : [];
+    if (!list.length) return `<p class="content-empty">Nenhuma premiação individual cadastrada ainda.</p>`;
+    return list
+      .map((h) => `<article class="honor-card reveal">
+  <span>${escapeHtml(h && h.premio)}</span>
+  <h3>${escapeHtml(h && h.atleta)}</h3>
+  <p>${escapeHtml(h && h.descricao)}</p>
+</article>`)
+      .join("");
+  }
+
   return {
     TEAM_LABELS, escapeHtml, assetUrl, safeUrl, positionLabel,
     renderAthleteCard, renderMatches, renderMvp, groupSponsors, renderSponsors,
+    renderTitleStats, renderTitleHighlight, renderTrophies, renderHonors,
   };
 });

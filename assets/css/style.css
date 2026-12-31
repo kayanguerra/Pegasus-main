@@ -1862,8 +1862,7 @@ h2 {
 
 .champion-copy p,
 .season-card p,
-.honor-card p,
-.podium-item p {
+.honor-card p {
   color: var(--muted);
   line-height: 1.8;
 }
@@ -2019,51 +2018,6 @@ h2 {
   background: linear-gradient(90deg, var(--cyan), var(--pink));
 }
 
-.podium {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: stretch;
-  gap: 22px;
-  max-width: 960px;
-  margin-inline: auto;
-}
-
-.podium-item {
-  display: grid;
-  align-content: end;
-  justify-items: center;
-  text-align: center;
-  min-height: 260px;
-  padding: 30px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255, 40, 215, 0.22), transparent 42%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.035));
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
-}
-
-.podium-item.first {
-  box-shadow: var(--shadow);
-}
-
-.podium-item span {
-  width: 76px;
-  height: 76px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 24px;
-  border-radius: 50%;
-  font-family: "Anton", sans-serif;
-  font-size: 2.2rem;
-  background: linear-gradient(135deg, var(--purple), var(--pink));
-}
-
-.podium-item h3 {
-  font-size: 1.4rem;
-  margin-bottom: 10px;
-}
-
 .campaign-board {
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
@@ -2159,18 +2113,6 @@ h2 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .podium {
-    grid-template-columns: 1fr 1.15fr 1fr;
-    align-items: end;
-  }
-
-  .podium-item.first {
-    min-height: 360px;
-  }
-
-  .podium-item.second {
-    min-height: 310px;
-  }
 
   .campaign-header {
     flex-direction: row;
@@ -2430,4 +2372,13 @@ h2 {
   .sponsor-apoio {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+}
+
+/* ===== Abas da página de títulos ===== */
+.titles-tabs {
+  margin-bottom: 28px;
+}
+
+.title-summary .title-stats {
+  width: 100%;
 }
