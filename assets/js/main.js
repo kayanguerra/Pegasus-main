@@ -347,6 +347,11 @@ const TEAM_LABELS = window.PegasusContent ? window.PegasusContent.TEAM_LABELS : 
 // Ordem fixa das abas de posição -- sempre igual, não importa a ordem no HTML.
 const POSITION_ORDER = ["levantador", "ponteiro", "oposto", "central", "libero"];
 
+// Escapa texto antes de montar HTML (os dados vêm do painel / JSON).
+function esc(value) {
+  return window.PegasusContent ? window.PegasusContent.escapeHtml(value) : String(value ?? "").replace(/[&<>"']/g, "");
+}
+
 function setupElenco() {
   const teamTabsEl = document.getElementById("team-tabs");
   const positionTabsEl = document.getElementById("position-tabs");
@@ -369,7 +374,7 @@ function setupElenco() {
         const count = cardsOfTeam(team).length;
         const active = team === currentTeam ? "is-active" : "";
         const label = TEAM_LABELS[team] || team;
-        return `<button type="button" class="tab-btn ${active}" data-team="${team}" role="tab" aria-selected="${team === currentTeam}">${label} (${count})</button>`;
+        return `<button type="button" class="tab-btn ${active}" data-team="${esc(team)}" role="tab" aria-selected="${team === currentTeam}">${esc(label)} (${count})</button>`;
       })
       .join("");
   }
@@ -387,7 +392,7 @@ function setupElenco() {
       const labelEl = matching[0].querySelector(".player-position");
       const label = labelEl ? labelEl.textContent : position;
       const active = currentPosition === position ? "is-active" : "";
-      html += `<button type="button" class="tab-btn ${active}" data-position="${position}" role="tab" aria-selected="${currentPosition === position}">${label} (${matching.length})</button>`;
+      html += `<button type="button" class="tab-btn ${active}" data-position="${esc(position)}" role="tab" aria-selected="${currentPosition === position}">${esc(label)} (${matching.length})</button>`;
     });
 
     positionTabsEl.innerHTML = html;
@@ -404,7 +409,7 @@ function setupElenco() {
     });
 
     const teamLabel = TEAM_LABELS[currentTeam] || currentTeam;
-    statusEl.innerHTML = `Mostrando <strong>${visibleCount}</strong> atleta${visibleCount === 1 ? "" : "s"} do time <strong>${teamLabel}</strong>`;
+    statusEl.innerHTML = `Mostrando <strong>${visibleCount}</strong> atleta${visibleCount === 1 ? "" : "s"} do time <strong>${esc(teamLabel)}</strong>`;
   }
 
   teamTabsEl.addEventListener("click", (event) => {
